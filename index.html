@@ -1,31 +1,1366 @@
-<!doctype html><html><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>CELE Study HQ 5.0 — Focus</title><style>body{font:16px system-ui;background:#f3f5f8;color:#182b40;max-width:1050px;margin:auto;padding:20px}section,article{background:white;border:1px solid #dce3eb;border-radius:12px;padding:16px;margin:12px 0}h1,h2{margin:8px 0}button,input,select{font:inherit;padding:8px;border:1px solid #aab8c8;border-radius:6px}button{background:#163e68;color:white;cursor:pointer}a{color:#145a9c}small{color:#536579}progress{width:100%;height:20px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}label{display:block;margin:7px 0}article{padding:12px}textarea{width:95%;min-height:60px} .muted{color:#536579} :root{color-scheme:light;--bg:#f4f5f8;--card:#fff;--ink:#202534;--muted:#626c80;--line:#e2e6ee;--accent:#285fc0;--soft:#e9f0fc} :root[data-theme=dark]{color-scheme:dark;--bg:#10131a;--card:#1b202b;--ink:#edf1f8;--muted:#a8b3c6;--line:#343d4d;--accent:#82adff;--soft:#26344d} *{box-sizing:border-box}body{background:var(--bg);color:var(--ink);max-width:1120px;padding:24px;font:15px/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}header{position:relative;padding:22px 0}header h1{font-size:clamp(36px,6vw,60px);letter-spacing:-.065em;line-height:1.1}header h1 span{color:var(--accent);font-size:.45em;letter-spacing:-.03em}header p{color:var(--muted)}#theme{position:absolute;right:0;top:0;font-size:12px;background:var(--card);color:var(--ink)}.eyebrow{letter-spacing:.14em;font-weight:700;font-size:11px}nav{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow:auto;background:var(--card);padding:8px;border-radius:16px;border:1px solid var(--line);margin-bottom:20px}nav a{white-space:nowrap;text-decoration:none;padding:10px 14px;border-radius:10px;font-weight:600}nav a:hover{background:var(--soft)}section,article{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;margin:16px 0;scroll-margin-top:80px}section h2{font-size:24px;letter-spacing:-.04em}article{border-radius:15px;padding:16px;margin:10px 0}article h3{margin:6px 0 12px}small,.muted{color:var(--muted)}a{color:var(--accent)}button,input,select,textarea{font:inherit;border:1px solid var(--line);border-radius:11px;padding:10px;background:var(--card);color:var(--ink);max-width:100%}button{background:#2860c6;color:white;border:0;font-weight:600}button.secondary{background:var(--soft);color:var(--accent)}textarea{width:100%}progress{accent-color:var(--accent);height:12px}.hero{background:var(--soft);border:0}.hero h2{font-size:clamp(27px,5vw,42px)}.timer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--card);padding:18px;border-radius:18px;margin:16px 0 8px}.timer[hidden]{display:none}#clock{font-size:36px;font-variant-numeric:tabular-nums;font-weight:650;letter-spacing:-.04em}#dailyTopics{display:flex;gap:8px;flex-wrap:wrap}#dailyTopics a{background:var(--card);padding:8px 12px;border-radius:10px;text-decoration:none}.reminder{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 20px}.reminder p{margin:2px 0;color:var(--muted)}.reminder a{white-space:nowrap}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}.tiles>div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}.tiles strong{display:block;font-size:23px;letter-spacing:-.04em;margin-top:5px}#list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#list article{margin:0}#roadmap .row{margin-bottom:16px} @media(max-width:650px){body{padding:12px}header{padding-top:40px}section{padding:16px}#list{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.reminder{align-items:flex-start;flex-direction:column}nav a{padding:8px 10px;font-size:13px}.row input,.row select{min-width:0;max-width:100%} }
-/* Study HQ 5.1 — phone-first refinements */
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{min-width:0;overflow-x:hidden;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
-img,svg,canvas,video{max-width:100%;height:auto}
-button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
-button,a{touch-action:manipulation}
-:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 65%,transparent);outline-offset:2px}
-@media(max-width:650px){
- body{width:100%;padding: max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom));font-size:16px;line-height:1.5}
- header{padding:42px 2px 14px} header h1{font-size:clamp(32px,10vw,44px);overflow-wrap:anywhere} header p{font-size:14px;max-width:38ch}
- #theme{top:4px;right:0;min-height:40px;padding:8px 12px}
- nav{position:sticky;top:env(safe-area-inset-top);margin:0 -2px 14px;padding:7px;gap:5px;border-radius:14px;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
- nav::-webkit-scrollbar{display:none} nav a{flex:0 0 auto;min-height:42px;display:flex;align-items:center;padding:9px 12px;font-size:13px}
- section{padding:15px;border-radius:18px;margin:12px 0;scroll-margin-top:70px} section h2{font-size:21px} article{padding:13px;border-radius:14px}
- .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px} .tiles>div{padding:13px;border-radius:15px;min-width:0} .tiles strong{font-size:clamp(18px,5vw,23px);overflow-wrap:anywhere}
- #list{grid-template-columns:minmax(0,1fr);gap:9px} #list article{min-width:0}
- .row{gap:8px;min-width:0} .row>*{min-width:0;max-width:100%}
- button,input,select,textarea{font-size:16px;min-height:44px;max-width:100%} button{padding:11px 14px} input,select,textarea{width:100%} textarea{min-height:100px}
- .row input,.row select{flex:1 1 140px;width:auto;min-width:0}
- .timer{padding:14px;border-radius:15px;align-items:stretch}.timer>*{max-width:100%}#clock{font-size:clamp(30px,9vw,38px)}
- .reminder{padding:14px;border-radius:15px;overflow-wrap:anywhere}.reminder a{white-space:normal}
- #dailyTopics a{min-height:42px;display:flex;align-items:center;max-width:100%;overflow-wrap:anywhere}
- progress{width:100%}
- table{display:block;width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
-}
-@media(max-width:380px){.tiles{grid-template-columns:1fr}header h1{font-size:32px}section{padding:13px}nav a{font-size:12px;padding:8px 10px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CELE Study HQ 6.0 — Focus</title>
+  <!-- Load Inter font and Tailwind CSS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Design Tokens: Crisp White, Black, and Blue Palette + Dark Mode */
+    :root {
+      color-scheme: light;
+      --bg: #f4f6fa;
+      --card: #ffffff;
+      --ink: #161b26;
+      --muted: #5c667a;
+      --line: #e2e6ef;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --soft: #eaf1ff;
+      --success-bg: #ecfdf5;
+      --success-ink: #047857;
+      --warn-bg: #fffbeb;
+      --warn-ink: #b45309;
+      --danger-bg: #fef2f2;
+      --danger-ink: #b91c1c;
+    }
 
-</style><header><small class="eyebrow">YOUR ROAD TO MARCH 2028</small><h1>Study HQ<span> 5.0</span></h1><p>Build mastery, one session at a time.</p><button id="theme" onclick="toggleTheme()">Toggle appearance</button></header><nav><a href="#home">Today</a><a href="#roadmap">Topics</a><a href="#log">Study log</a><a href="#assess">Preboards</a><a href="#settings">Settings</a></nav><main><section id="home" class="hero"><small class="eyebrow">TODAY'S MISSION</small><h2 id="mission"></h2><p id="missiondetail"></p><div id="dailyTopics"></div><div class="timer"><div><small>FOCUSED STUDY TIMER</small><div id="clock">00:00:00</div></div><div class="row"><button id="startTimer" onclick="toggleTimer()">Start focus</button><button class="secondary" onclick="finishTimer()">Add to log</button><button class="secondary" onclick="resetTimer()">Reset</button></div></div><small>Pause during breaks. Flashcards are not included.</small></section><aside class="reminder"><div><strong>Daily RemNote reminder</strong><p>Review your due flashcards separately from focused study.</p></div><a href="https://www.remnote.com/" target="_blank" rel="noopener">Open RemNote ↗</a></aside><div id="overview" class="tiles"></div><section id="mastery"><h2>Mastery dashboard</h2><div id=stats></div><progress id=bar max=243 value=0></progress><p id=today></p><div class=row><button onclick='backup()'>Export backup</button><label>Restore backup <input type=file id=restore accept='.json'></label></div><small>Saved locally in this browser. Import your old JSON backup to migrate progress. Export regularly; no account or RemNote sync.</small></section><section id="log"><h2>Daily study log</h2><div class=row><input type=date id=day><input type=number id=mins min=0 placeholder='Focused minutes'><input type=number id=solved min=0 placeholder='Problems attempted'><input type=number id=correct min=0 placeholder='Correct'><button onclick='logDay()'>Save day</button></div><p id=logstats></p><div id=history></div></section><section id="roadmap"><h2>Topic roadmap</h2><div class=row><select id=group><option>All</option><option>MSTE</option><option>PSAD</option><option>HGE</option></select><select id=filter><option value=all>All weeks</option><option value=now>Due through this week</option><option value=weak>Not mastered</option><option value=backlog>Started but not mastered</option></select><input id=search placeholder='Search topic'></div><div id=list></div></section><section id="assess"><h2>Review cycle assessments</h2><label>Assessment cycle <select id=mockpass><option>Independent</option><option>Online</option><option>Cebu</option></select></label><h2>Mock exam log</h2><div class=row><input type=date id=mockdate><input type=number id=p min=0 max=100 placeholder='PSAD %'><input type=number id=m min=0 max=100 placeholder='MSTE %'><input type=number id=h min=0 max=100 placeholder='HGE %'><button onclick='mock()'>Save mock</button></div><div id=mocklist></div></section><section id="settings"><h2>Flexible review calendar</h2><p>Dates are provisional until GERTC or RI confirms enrollment. Changing dates preserves all topic records.</p><div class=row><label>Review center <select id=center><option>GERTC or RI</option><option>Undecided</option><option>GERTC</option><option>RI</option></select></label><label>Online opening <input type=date id=online></label><label>Cebu opening <input type=date id=cebu></label><label>Exam planning date <input type=date id=exam></label><label>Weekday minutes <input type=number id=weekday min=90 max=240></label><label>Sunday minutes <input type=number id=sunday min=120 max=360></label><button onclick="settings()">Save & reschedule</button></div><p id=phase></p><p id=pace></p><label>Curriculum pass <select id=pass><option value=0>1 · Independent study</option><option value=1>2 · Online review</option><option value=2>3 · Cebu review</option></select></label><p>For formal review, use the topic search to match actual lectures; planned dates are pacing guides, not class schedules.</p><label>Pause / school commitments (one date per line, YYYY-MM-DD)<textarea id=pauses></textarea></label><button onclick="settings()">Apply pause dates</button><h3>Transition checklist</h3><div id=checks></div></section></main><script>
-const topics=[{"id": 0, "g": "MSTE", "m": "Algebra and computation", "t": "Fractions and ratios", "u": "https://www.khanacademy.org/math", "d": "2026-12-21"}, {"id": 1, "g": "MSTE", "m": "Algebra and computation", "t": "Exponents and radicals", "u": "https://www.khanacademy.org/math", "d": "2026-12-21"}, {"id": 2, "g": "MSTE", "m": "Algebra and computation", "t": "Logarithms", "u": "https://www.khanacademy.org/math", "d": "2026-12-21"}, {"id": 3, "g": "MSTE", "m": "Algebra and computation", "t": "Linear and quadratic equations", "u": "https://www.khanacademy.org/math", "d": "2026-12-21"}, {"id": 4, "g": "MSTE", "m": "Algebra and computation", "t": "Systems of equations", "u": "https://www.khanacademy.org/math", "d": "2026-12-21"}, {"id": 5, "g": "MSTE", "m": "Algebra and computation", "t": "Polynomials and roots", "u": "https://www.khanacademy.org/math", "d": "2026-12-21"}, {"id": 6, "g": "MSTE", "m": "Algebra and computation", "t": "Sequences and series", "u": "https://www.khanacademy.org/math", "d": "2026-12-21"}, {"id": 7, "g": "MSTE", "m": "Algebra and computation", "t": "Complex numbers", "u": "https://www.khanacademy.org/math", "d": "2026-12-28"}, {"id": 8, "g": "MSTE", "m": "Algebra and computation", "t": "Matrices and determinants", "u": "https://www.khanacademy.org/math", "d": "2026-12-28"}, {"id": 9, "g": "MSTE", "m": "Algebra and computation", "t": "Units and dimensional analysis", "u": "https://www.khanacademy.org/math", "d": "2026-12-28"}, {"id": 10, "g": "MSTE", "m": "Trigonometry and geometry", "t": "Angle conversions", "u": "https://www.khanacademy.org/math", "d": "2027-01-04"}, {"id": 11, "g": "MSTE", "m": "Trigonometry and geometry", "t": "Trig identities", "u": "https://www.khanacademy.org/math", "d": "2027-01-04"}, {"id": 12, "g": "MSTE", "m": "Trigonometry and geometry", "t": "Sine and cosine laws", "u": "https://www.khanacademy.org/math", "d": "2027-01-04"}, {"id": 13, "g": "MSTE", "m": "Trigonometry and geometry", "t": "Plane areas", "u": "https://www.khanacademy.org/math", "d": "2027-01-04"}, {"id": 14, "g": "MSTE", "m": "Trigonometry and geometry", "t": "Solid volumes and surface areas", "u": "https://www.khanacademy.org/math", "d": "2027-01-04"}, {"id": 15, "g": "MSTE", "m": "Trigonometry and geometry", "t": "Coordinate geometry", "u": "https://www.khanacademy.org/math", "d": "2027-01-11"}, {"id": 16, "g": "MSTE", "m": "Trigonometry and geometry", "t": "Lines and circles", "u": "https://www.khanacademy.org/math", "d": "2027-01-11"}, {"id": 17, "g": "MSTE", "m": "Trigonometry and geometry", "t": "Conic sections", "u": "https://www.khanacademy.org/math", "d": "2027-01-11"}, {"id": 18, "g": "MSTE", "m": "Trigonometry and geometry", "t": "Spherical trigonometry", "u": "https://www.khanacademy.org/math", "d": "2027-01-11"}, {"id": 19, "g": "MSTE", "m": "Calculus", "t": "Limits and continuity", "u": "https://tutorial.math.lamar.edu/", "d": "2027-01-18"}, {"id": 20, "g": "MSTE", "m": "Calculus", "t": "Derivative rules", "u": "https://tutorial.math.lamar.edu/", "d": "2027-01-18"}, {"id": 21, "g": "MSTE", "m": "Calculus", "t": "Implicit differentiation", "u": "https://tutorial.math.lamar.edu/", "d": "2027-01-18"}, {"id": 22, "g": "MSTE", "m": "Calculus", "t": "Related rates", "u": "https://tutorial.math.lamar.edu/", "d": "2027-01-18"}, {"id": 23, "g": "MSTE", "m": "Calculus", "t": "Optimization", "u": "https://tutorial.math.lamar.edu/", "d": "2027-01-25"}, {"id": 24, "g": "MSTE", "m": "Calculus", "t": "Curve sketching", "u": "https://tutorial.math.lamar.edu/", "d": "2027-01-25"}, {"id": 25, "g": "MSTE", "m": "Calculus", "t": "Integration methods", "u": "https://tutorial.math.lamar.edu/", "d": "2027-01-25"}, {"id": 26, "g": "MSTE", "m": "Calculus", "t": "Definite integrals", "u": "https://tutorial.math.lamar.edu/", "d": "2027-01-25"}, {"id": 27, "g": "MSTE", "m": "Calculus", "t": "Areas and volumes", "u": "https://tutorial.math.lamar.edu/", "d": "2027-02-01"}, {"id": 28, "g": "MSTE", "m": "Calculus", "t": "Centroids by integration", "u": "https://tutorial.math.lamar.edu/", "d": "2027-02-01"}, {"id": 29, "g": "MSTE", "m": "Calculus", "t": "Partial derivatives", "u": "https://tutorial.math.lamar.edu/", "d": "2027-02-01"}, {"id": 30, "g": "MSTE", "m": "Differential equations and numerical methods", "t": "Separable equations", "u": "https://tutorial.math.lamar.edu/", "d": "2027-02-08"}, {"id": 31, "g": "MSTE", "m": "Differential equations and numerical methods", "t": "First-order linear equations", "u": "https://tutorial.math.lamar.edu/", "d": "2027-02-08"}, {"id": 32, "g": "MSTE", "m": "Differential equations and numerical methods", "t": "Second-order equations", "u": "https://tutorial.math.lamar.edu/", "d": "2027-02-08"}, {"id": 33, "g": "MSTE", "m": "Differential equations and numerical methods", "t": "Initial conditions", "u": "https://tutorial.math.lamar.edu/", "d": "2027-02-08"}, {"id": 34, "g": "MSTE", "m": "Differential equations and numerical methods", "t": "Bisection", "u": "https://tutorial.math.lamar.edu/", "d": "2027-02-08"}, {"id": 35, "g": "MSTE", "m": "Differential equations and numerical methods", "t": "Newton-Raphson", "u": "https://tutorial.math.lamar.edu/", "d": "2027-02-15"}, {"id": 36, "g": "MSTE", "m": "Differential equations and numerical methods", "t": "Interpolation", "u": "https://tutorial.math.lamar.edu/", "d": "2027-02-15"}, {"id": 37, "g": "MSTE", "m": "Differential equations and numerical methods", "t": "Numerical integration", "u": "https://tutorial.math.lamar.edu/", "d": "2027-02-15"}, {"id": 38, "g": "MSTE", "m": "Differential equations and numerical methods", "t": "Euler method", "u": "https://tutorial.math.lamar.edu/", "d": "2027-02-15"}, {"id": 39, "g": "MSTE", "m": "Differential equations and numerical methods", "t": "Error analysis", "u": "https://tutorial.math.lamar.edu/", "d": "2027-02-15"}, {"id": 40, "g": "MSTE", "m": "Data analysis and economy", "t": "Descriptive statistics", "u": "https://www.khanacademy.org/math/statistics-probability", "d": "2027-02-15"}, {"id": 41, "g": "MSTE", "m": "Data analysis and economy", "t": "Probability rules", "u": "https://www.khanacademy.org/math/statistics-probability", "d": "2027-02-15"}, {"id": 42, "g": "MSTE", "m": "Data analysis and economy", "t": "Permutations and combinations", "u": "https://www.khanacademy.org/math/statistics-probability", "d": "2027-02-15"}, {"id": 43, "g": "MSTE", "m": "Data analysis and economy", "t": "Binomial and normal distributions", "u": "https://www.khanacademy.org/math/statistics-probability", "d": "2027-02-15"}, {"id": 44, "g": "MSTE", "m": "Data analysis and economy", "t": "Sampling and confidence intervals", "u": "https://www.khanacademy.org/math/statistics-probability", "d": "2027-02-15"}, {"id": 45, "g": "MSTE", "m": "Data analysis and economy", "t": "Regression and correlation", "u": "https://www.khanacademy.org/math/statistics-probability", "d": "2027-02-15"}, {"id": 46, "g": "MSTE", "m": "Data analysis and economy", "t": "Simple and compound interest", "u": "https://www.khanacademy.org/math/statistics-probability", "d": "2027-02-15"}, {"id": 47, "g": "MSTE", "m": "Data analysis and economy", "t": "Annuities", "u": "https://www.khanacademy.org/math/statistics-probability", "d": "2027-02-22"}, {"id": 48, "g": "MSTE", "m": "Data analysis and economy", "t": "Present and future worth", "u": "https://www.khanacademy.org/math/statistics-probability", "d": "2027-02-22"}, {"id": 49, "g": "MSTE", "m": "Data analysis and economy", "t": "Annual worth", "u": "https://www.khanacademy.org/math/statistics-probability", "d": "2027-02-22"}, {"id": 50, "g": "MSTE", "m": "Data analysis and economy", "t": "Rate of return", "u": "https://www.khanacademy.org/math/statistics-probability", "d": "2027-02-22"}, {"id": 51, "g": "MSTE", "m": "Data analysis and economy", "t": "Benefit-cost ratio", "u": "https://www.khanacademy.org/math/statistics-probability", "d": "2027-02-22"}, {"id": 52, "g": "MSTE", "m": "Data analysis and economy", "t": "Depreciation", "u": "https://www.khanacademy.org/math/statistics-probability", "d": "2027-02-22"}, {"id": 53, "g": "MSTE", "m": "Data analysis and economy", "t": "Break-even analysis", "u": "https://www.khanacademy.org/math/statistics-probability", "d": "2027-02-22"}, {"id": 54, "g": "PSAD", "m": "Statics and physics", "t": "Vectors and components", "u": "https://engineeringstatics.org/", "d": "2027-03-01"}, {"id": 55, "g": "PSAD", "m": "Statics and physics", "t": "Free body diagrams", "u": "https://engineeringstatics.org/", "d": "2027-03-01"}, {"id": 56, "g": "PSAD", "m": "Statics and physics", "t": "Moments and couples", "u": "https://engineeringstatics.org/", "d": "2027-03-01"}, {"id": 57, "g": "PSAD", "m": "Statics and physics", "t": "Equilibrium", "u": "https://engineeringstatics.org/", "d": "2027-03-01"}, {"id": 58, "g": "PSAD", "m": "Statics and physics", "t": "Support reactions", "u": "https://engineeringstatics.org/", "d": "2027-03-08"}, {"id": 59, "g": "PSAD", "m": "Statics and physics", "t": "Distributed loads", "u": "https://engineeringstatics.org/", "d": "2027-03-08"}, {"id": 60, "g": "PSAD", "m": "Statics and physics", "t": "Friction", "u": "https://engineeringstatics.org/", "d": "2027-03-08"}, {"id": 61, "g": "PSAD", "m": "Statics and physics", "t": "Centroids", "u": "https://engineeringstatics.org/", "d": "2027-03-08"}, {"id": 62, "g": "PSAD", "m": "Statics and physics", "t": "Area moments of inertia", "u": "https://engineeringstatics.org/", "d": "2027-03-15"}, {"id": 63, "g": "PSAD", "m": "Statics and physics", "t": "Trusses by joints and sections", "u": "https://engineeringstatics.org/", "d": "2027-03-15"}, {"id": 64, "g": "PSAD", "m": "Statics and physics", "t": "Frames and machines", "u": "https://engineeringstatics.org/", "d": "2027-03-15"}, {"id": 65, "g": "PSAD", "m": "Dynamics", "t": "Rectilinear motion", "u": "https://openstax.org/subjects/science", "d": "2027-03-22"}, {"id": 66, "g": "PSAD", "m": "Dynamics", "t": "Projectile motion", "u": "https://openstax.org/subjects/science", "d": "2027-03-22"}, {"id": 67, "g": "PSAD", "m": "Dynamics", "t": "Curvilinear motion", "u": "https://openstax.org/subjects/science", "d": "2027-03-22"}, {"id": 68, "g": "PSAD", "m": "Dynamics", "t": "Newton laws", "u": "https://openstax.org/subjects/science", "d": "2027-03-22"}, {"id": 69, "g": "PSAD", "m": "Dynamics", "t": "Work and energy", "u": "https://openstax.org/subjects/science", "d": "2027-03-22"}, {"id": 70, "g": "PSAD", "m": "Dynamics", "t": "Impulse and momentum", "u": "https://openstax.org/subjects/science", "d": "2027-03-29"}, {"id": 71, "g": "PSAD", "m": "Dynamics", "t": "Rotation", "u": "https://openstax.org/subjects/science", "d": "2027-03-29"}, {"id": 72, "g": "PSAD", "m": "Dynamics", "t": "Rigid body kinetics", "u": "https://openstax.org/subjects/science", "d": "2027-03-29"}, {"id": 73, "g": "PSAD", "m": "Dynamics", "t": "Basic vibrations", "u": "https://openstax.org/subjects/science", "d": "2027-03-29"}, {"id": 74, "g": "PSAD", "m": "Strength of materials", "t": "Axial stress and strain", "u": "https://www.mechref.org/", "d": "2027-04-05"}, {"id": 75, "g": "PSAD", "m": "Strength of materials", "t": "Elastic constants", "u": "https://www.mechref.org/", "d": "2027-04-05"}, {"id": 76, "g": "PSAD", "m": "Strength of materials", "t": "Axial deformation", "u": "https://www.mechref.org/", "d": "2027-04-05"}, {"id": 77, "g": "PSAD", "m": "Strength of materials", "t": "Thermal stress", "u": "https://www.mechref.org/", "d": "2027-04-05"}, {"id": 78, "g": "PSAD", "m": "Strength of materials", "t": "Composite bars", "u": "https://www.mechref.org/", "d": "2027-04-05"}, {"id": 79, "g": "PSAD", "m": "Strength of materials", "t": "Torsion", "u": "https://www.mechref.org/", "d": "2027-04-12"}, {"id": 80, "g": "PSAD", "m": "Strength of materials", "t": "Shear and moment diagrams", "u": "https://www.mechref.org/", "d": "2027-04-12"}, {"id": 81, "g": "PSAD", "m": "Strength of materials", "t": "Flexural stress", "u": "https://www.mechref.org/", "d": "2027-04-12"}, {"id": 82, "g": "PSAD", "m": "Strength of materials", "t": "Transverse shear", "u": "https://www.mechref.org/", "d": "2027-04-12"}, {"id": 83, "g": "PSAD", "m": "Strength of materials", "t": "Combined stress", "u": "https://www.mechref.org/", "d": "2027-04-12"}, {"id": 84, "g": "PSAD", "m": "Strength of materials", "t": "Stress transformation and Mohr circle", "u": "https://www.mechref.org/", "d": "2027-04-19"}, {"id": 85, "g": "PSAD", "m": "Strength of materials", "t": "Pressure vessels", "u": "https://www.mechref.org/", "d": "2027-04-19"}, {"id": 86, "g": "PSAD", "m": "Strength of materials", "t": "Beam deflection", "u": "https://www.mechref.org/", "d": "2027-04-19"}, {"id": 87, "g": "PSAD", "m": "Strength of materials", "t": "Euler buckling", "u": "https://www.mechref.org/", "d": "2027-04-19"}, {"id": 88, "g": "PSAD", "m": "Structural analysis", "t": "Determinacy and stability", "u": "https://learnaboutstructures.com/", "d": "2027-04-19"}, {"id": 89, "g": "PSAD", "m": "Structural analysis", "t": "Determinate beams", "u": "https://learnaboutstructures.com/", "d": "2027-04-19"}, {"id": 90, "g": "PSAD", "m": "Structural analysis", "t": "Truss displacement", "u": "https://learnaboutstructures.com/", "d": "2027-04-19"}, {"id": 91, "g": "PSAD", "m": "Structural analysis", "t": "Influence lines", "u": "https://learnaboutstructures.com/", "d": "2027-04-19"}, {"id": 92, "g": "PSAD", "m": "Structural analysis", "t": "Moving loads", "u": "https://learnaboutstructures.com/", "d": "2027-04-19"}, {"id": 93, "g": "PSAD", "m": "Structural analysis", "t": "Virtual work", "u": "https://learnaboutstructures.com/", "d": "2027-04-26"}, {"id": 94, "g": "PSAD", "m": "Structural analysis", "t": "Unit load method", "u": "https://learnaboutstructures.com/", "d": "2027-04-26"}, {"id": 95, "g": "PSAD", "m": "Structural analysis", "t": "Moment area", "u": "https://learnaboutstructures.com/", "d": "2027-04-26"}, {"id": 96, "g": "PSAD", "m": "Structural analysis", "t": "Conjugate beam", "u": "https://learnaboutstructures.com/", "d": "2027-04-26"}, {"id": 97, "g": "PSAD", "m": "Structural analysis", "t": "Force method", "u": "https://learnaboutstructures.com/", "d": "2027-04-26"}, {"id": 98, "g": "PSAD", "m": "Structural analysis", "t": "Slope deflection", "u": "https://learnaboutstructures.com/", "d": "2027-05-03"}, {"id": 99, "g": "PSAD", "m": "Structural analysis", "t": "Moment distribution", "u": "https://learnaboutstructures.com/", "d": "2027-05-03"}, {"id": 100, "g": "PSAD", "m": "Structural analysis", "t": "Stiffness method", "u": "https://learnaboutstructures.com/", "d": "2027-05-03"}, {"id": 101, "g": "PSAD", "m": "Structural analysis", "t": "Arches and cables", "u": "https://learnaboutstructures.com/", "d": "2027-05-03"}, {"id": 102, "g": "HGE", "m": "Fluid properties and hydrostatics", "t": "Density and specific gravity", "u": "https://www.youtube.com/results?search_query=NPTEL+fluid+mechanics", "d": "2027-05-10"}, {"id": 103, "g": "HGE", "m": "Fluid properties and hydrostatics", "t": "Viscosity", "u": "https://www.youtube.com/results?search_query=NPTEL+fluid+mechanics", "d": "2027-05-10"}, {"id": 104, "g": "HGE", "m": "Fluid properties and hydrostatics", "t": "Surface tension and capillarity", "u": "https://www.youtube.com/results?search_query=NPTEL+fluid+mechanics", "d": "2027-05-10"}, {"id": 105, "g": "HGE", "m": "Fluid properties and hydrostatics", "t": "Pressure and manometers", "u": "https://www.youtube.com/results?search_query=NPTEL+fluid+mechanics", "d": "2027-05-10"}, {"id": 106, "g": "HGE", "m": "Fluid properties and hydrostatics", "t": "Forces on plane surfaces", "u": "https://www.youtube.com/results?search_query=NPTEL+fluid+mechanics", "d": "2027-05-10"}, {"id": 107, "g": "HGE", "m": "Fluid properties and hydrostatics", "t": "Forces on curved surfaces", "u": "https://www.youtube.com/results?search_query=NPTEL+fluid+mechanics", "d": "2027-05-17"}, {"id": 108, "g": "HGE", "m": "Fluid properties and hydrostatics", "t": "Buoyancy", "u": "https://www.youtube.com/results?search_query=NPTEL+fluid+mechanics", "d": "2027-05-17"}, {"id": 109, "g": "HGE", "m": "Fluid properties and hydrostatics", "t": "Floating stability", "u": "https://www.youtube.com/results?search_query=NPTEL+fluid+mechanics", "d": "2027-05-17"}, {"id": 110, "g": "HGE", "m": "Fluid properties and hydrostatics", "t": "Accelerating containers", "u": "https://www.youtube.com/results?search_query=NPTEL+fluid+mechanics", "d": "2027-05-17"}, {"id": 111, "g": "HGE", "m": "Fluid properties and hydrostatics", "t": "Rotating liquids", "u": "https://www.youtube.com/results?search_query=NPTEL+fluid+mechanics", "d": "2027-05-17"}, {"id": 112, "g": "HGE", "m": "Fluid flow and water resources", "t": "Continuity", "u": "https://www.youtube.com/results?search_query=NPTEL+hydraulics+open+channel+flow", "d": "2027-05-24"}, {"id": 113, "g": "HGE", "m": "Fluid flow and water resources", "t": "Bernoulli equation", "u": "https://www.youtube.com/results?search_query=NPTEL+hydraulics+open+channel+flow", "d": "2027-05-24"}, {"id": 114, "g": "HGE", "m": "Fluid flow and water resources", "t": "Momentum equation", "u": "https://www.youtube.com/results?search_query=NPTEL+hydraulics+open+channel+flow", "d": "2027-05-24"}, {"id": 115, "g": "HGE", "m": "Fluid flow and water resources", "t": "Flow meters", "u": "https://www.youtube.com/results?search_query=NPTEL+hydraulics+open+channel+flow", "d": "2027-05-24"}, {"id": 116, "g": "HGE", "m": "Fluid flow and water resources", "t": "Reynolds number", "u": "https://www.youtube.com/results?search_query=NPTEL+hydraulics+open+channel+flow", "d": "2027-05-24"}, {"id": 117, "g": "HGE", "m": "Fluid flow and water resources", "t": "Darcy-Weisbach", "u": "https://www.youtube.com/results?search_query=NPTEL+hydraulics+open+channel+flow", "d": "2027-05-24"}, {"id": 118, "g": "HGE", "m": "Fluid flow and water resources", "t": "Minor losses", "u": "https://www.youtube.com/results?search_query=NPTEL+hydraulics+open+channel+flow", "d": "2027-05-31"}, {"id": 119, "g": "HGE", "m": "Fluid flow and water resources", "t": "Pipes in series and parallel", "u": "https://www.youtube.com/results?search_query=NPTEL+hydraulics+open+channel+flow", "d": "2027-05-31"}, {"id": 120, "g": "HGE", "m": "Fluid flow and water resources", "t": "Pipe networks", "u": "https://www.youtube.com/results?search_query=NPTEL+hydraulics+open+channel+flow", "d": "2027-05-31"}, {"id": 121, "g": "HGE", "m": "Fluid flow and water resources", "t": "Pumps and power", "u": "https://www.youtube.com/results?search_query=NPTEL+hydraulics+open+channel+flow", "d": "2027-05-31"}, {"id": 122, "g": "HGE", "m": "Fluid flow and water resources", "t": "Open channel geometry", "u": "https://www.youtube.com/results?search_query=NPTEL+hydraulics+open+channel+flow", "d": "2027-05-31"}, {"id": 123, "g": "HGE", "m": "Fluid flow and water resources", "t": "Manning equation", "u": "https://www.youtube.com/results?search_query=NPTEL+hydraulics+open+channel+flow", "d": "2027-05-31"}, {"id": 124, "g": "HGE", "m": "Fluid flow and water resources", "t": "Specific energy and critical depth", "u": "https://www.youtube.com/results?search_query=NPTEL+hydraulics+open+channel+flow", "d": "2027-06-07"}, {"id": 125, "g": "HGE", "m": "Fluid flow and water resources", "t": "Hydraulic jump", "u": "https://www.youtube.com/results?search_query=NPTEL+hydraulics+open+channel+flow", "d": "2027-06-07"}, {"id": 126, "g": "HGE", "m": "Fluid flow and water resources", "t": "Gradually varied flow", "u": "https://www.youtube.com/results?search_query=NPTEL+hydraulics+open+channel+flow", "d": "2027-06-07"}, {"id": 127, "g": "HGE", "m": "Fluid flow and water resources", "t": "Rainfall and runoff", "u": "https://www.youtube.com/results?search_query=NPTEL+hydraulics+open+channel+flow", "d": "2027-06-07"}, {"id": 128, "g": "HGE", "m": "Fluid flow and water resources", "t": "Rational method", "u": "https://www.youtube.com/results?search_query=NPTEL+hydraulics+open+channel+flow", "d": "2027-06-07"}, {"id": 129, "g": "HGE", "m": "Fluid flow and water resources", "t": "Water supply and drainage", "u": "https://www.youtube.com/results?search_query=NPTEL+hydraulics+open+channel+flow", "d": "2027-06-07"}, {"id": 130, "g": "HGE", "m": "Soil properties and seepage", "t": "Three phase relationships", "u": "https://www.youtube.com/results?search_query=NPTEL+soil+mechanics", "d": "2027-06-14"}, {"id": 131, "g": "HGE", "m": "Soil properties and seepage", "t": "Water content and void ratio", "u": "https://www.youtube.com/results?search_query=NPTEL+soil+mechanics", "d": "2027-06-14"}, {"id": 132, "g": "HGE", "m": "Soil properties and seepage", "t": "Unit weights", "u": "https://www.youtube.com/results?search_query=NPTEL+soil+mechanics", "d": "2027-06-14"}, {"id": 133, "g": "HGE", "m": "Soil properties and seepage", "t": "Grain size distribution", "u": "https://www.youtube.com/results?search_query=NPTEL+soil+mechanics", "d": "2027-06-14"}, {"id": 134, "g": "HGE", "m": "Soil properties and seepage", "t": "Atterberg limits", "u": "https://www.youtube.com/results?search_query=NPTEL+soil+mechanics", "d": "2027-06-14"}, {"id": 135, "g": "HGE", "m": "Soil properties and seepage", "t": "USCS and AASHTO classification", "u": "https://www.youtube.com/results?search_query=NPTEL+soil+mechanics", "d": "2027-06-21"}, {"id": 136, "g": "HGE", "m": "Soil properties and seepage", "t": "Compaction curves", "u": "https://www.youtube.com/results?search_query=NPTEL+soil+mechanics", "d": "2027-06-21"}, {"id": 137, "g": "HGE", "m": "Soil properties and seepage", "t": "Darcy law", "u": "https://www.youtube.com/results?search_query=NPTEL+soil+mechanics", "d": "2027-06-21"}, {"id": 138, "g": "HGE", "m": "Soil properties and seepage", "t": "Permeability tests", "u": "https://www.youtube.com/results?search_query=NPTEL+soil+mechanics", "d": "2027-06-21"}, {"id": 139, "g": "HGE", "m": "Soil properties and seepage", "t": "Flow nets", "u": "https://www.youtube.com/results?search_query=NPTEL+soil+mechanics", "d": "2027-06-21"}, {"id": 140, "g": "HGE", "m": "Soil properties and seepage", "t": "Seepage pressure and piping", "u": "https://www.youtube.com/results?search_query=NPTEL+soil+mechanics", "d": "2027-06-21"}, {"id": 141, "g": "HGE", "m": "Soil properties and seepage", "t": "Effective stress", "u": "https://www.youtube.com/results?search_query=NPTEL+soil+mechanics", "d": "2027-06-21"}, {"id": 142, "g": "HGE", "m": "Soil properties and seepage", "t": "Capillary effects", "u": "https://www.youtube.com/results?search_query=NPTEL+soil+mechanics", "d": "2027-06-21"}, {"id": 143, "g": "HGE", "m": "Soil properties and seepage", "t": "Stress distribution", "u": "https://www.youtube.com/results?search_query=NPTEL+soil+mechanics", "d": "2027-06-21"}, {"id": 144, "g": "HGE", "m": "Soil strength and foundations", "t": "Direct shear", "u": "https://www.youtube.com/results?search_query=NPTEL+geotechnical+engineering", "d": "2027-06-28"}, {"id": 145, "g": "HGE", "m": "Soil strength and foundations", "t": "Triaxial tests", "u": "https://www.youtube.com/results?search_query=NPTEL+geotechnical+engineering", "d": "2027-06-28"}, {"id": 146, "g": "HGE", "m": "Soil strength and foundations", "t": "Unconfined compression", "u": "https://www.youtube.com/results?search_query=NPTEL+geotechnical+engineering", "d": "2027-06-28"}, {"id": 147, "g": "HGE", "m": "Soil strength and foundations", "t": "Mohr-Coulomb", "u": "https://www.youtube.com/results?search_query=NPTEL+geotechnical+engineering", "d": "2027-06-28"}, {"id": 148, "g": "HGE", "m": "Soil strength and foundations", "t": "Consolidation parameters", "u": "https://www.youtube.com/results?search_query=NPTEL+geotechnical+engineering", "d": "2027-06-28"}, {"id": 149, "g": "HGE", "m": "Soil strength and foundations", "t": "Settlement magnitude", "u": "https://www.youtube.com/results?search_query=NPTEL+geotechnical+engineering", "d": "2027-07-05"}, {"id": 150, "g": "HGE", "m": "Soil strength and foundations", "t": "Time rate of settlement", "u": "https://www.youtube.com/results?search_query=NPTEL+geotechnical+engineering", "d": "2027-07-05"}, {"id": 151, "g": "HGE", "m": "Soil strength and foundations", "t": "Rankine earth pressure", "u": "https://www.youtube.com/results?search_query=NPTEL+geotechnical+engineering", "d": "2027-07-05"}, {"id": 152, "g": "HGE", "m": "Soil strength and foundations", "t": "Coulomb earth pressure", "u": "https://www.youtube.com/results?search_query=NPTEL+geotechnical+engineering", "d": "2027-07-05"}, {"id": 153, "g": "HGE", "m": "Soil strength and foundations", "t": "Retaining wall stability", "u": "https://www.youtube.com/results?search_query=NPTEL+geotechnical+engineering", "d": "2027-07-05"}, {"id": 154, "g": "HGE", "m": "Soil strength and foundations", "t": "Bearing capacity", "u": "https://www.youtube.com/results?search_query=NPTEL+geotechnical+engineering", "d": "2027-07-12"}, {"id": 155, "g": "HGE", "m": "Soil strength and foundations", "t": "Shallow foundations", "u": "https://www.youtube.com/results?search_query=NPTEL+geotechnical+engineering", "d": "2027-07-12"}, {"id": 156, "g": "HGE", "m": "Soil strength and foundations", "t": "Pile capacity basics", "u": "https://www.youtube.com/results?search_query=NPTEL+geotechnical+engineering", "d": "2027-07-12"}, {"id": 157, "g": "HGE", "m": "Soil strength and foundations", "t": "Slope stability", "u": "https://www.youtube.com/results?search_query=NPTEL+geotechnical+engineering", "d": "2027-07-12"}, {"id": 158, "g": "PSAD", "m": "Reinforced concrete", "t": "Load combinations and strength factors", "u": "https://www.youtube.com/results?search_query=reinforced+concrete+design+NSCP+Philippines", "d": "2027-07-19"}, {"id": 159, "g": "PSAD", "m": "Reinforced concrete", "t": "Material properties", "u": "https://www.youtube.com/results?search_query=reinforced+concrete+design+NSCP+Philippines", "d": "2027-07-19"}, {"id": 160, "g": "PSAD", "m": "Reinforced concrete", "t": "Rectangular singly reinforced beams", "u": "https://www.youtube.com/results?search_query=reinforced+concrete+design+NSCP+Philippines", "d": "2027-07-19"}, {"id": 161, "g": "PSAD", "m": "Reinforced concrete", "t": "Doubly reinforced beams", "u": "https://www.youtube.com/results?search_query=reinforced+concrete+design+NSCP+Philippines", "d": "2027-07-19"}, {"id": 162, "g": "PSAD", "m": "Reinforced concrete", "t": "T beams", "u": "https://www.youtube.com/results?search_query=reinforced+concrete+design+NSCP+Philippines", "d": "2027-07-19"}, {"id": 163, "g": "PSAD", "m": "Reinforced concrete", "t": "Minimum and maximum reinforcement", "u": "https://www.youtube.com/results?search_query=reinforced+concrete+design+NSCP+Philippines", "d": "2027-07-19"}, {"id": 164, "g": "PSAD", "m": "Reinforced concrete", "t": "Shear and stirrups", "u": "https://www.youtube.com/results?search_query=reinforced+concrete+design+NSCP+Philippines", "d": "2027-07-26"}, {"id": 165, "g": "PSAD", "m": "Reinforced concrete", "t": "Development length and splices", "u": "https://www.youtube.com/results?search_query=reinforced+concrete+design+NSCP+Philippines", "d": "2027-07-26"}, {"id": 166, "g": "PSAD", "m": "Reinforced concrete", "t": "Serviceability", "u": "https://www.youtube.com/results?search_query=reinforced+concrete+design+NSCP+Philippines", "d": "2027-07-26"}, {"id": 167, "g": "PSAD", "m": "Reinforced concrete", "t": "One way slabs", "u": "https://www.youtube.com/results?search_query=reinforced+concrete+design+NSCP+Philippines", "d": "2027-07-26"}, {"id": 168, "g": "PSAD", "m": "Reinforced concrete", "t": "Two way slab basics", "u": "https://www.youtube.com/results?search_query=reinforced+concrete+design+NSCP+Philippines", "d": "2027-07-26"}, {"id": 169, "g": "PSAD", "m": "Reinforced concrete", "t": "Short columns", "u": "https://www.youtube.com/results?search_query=reinforced+concrete+design+NSCP+Philippines", "d": "2027-07-26"}, {"id": 170, "g": "PSAD", "m": "Reinforced concrete", "t": "Column interaction diagrams", "u": "https://www.youtube.com/results?search_query=reinforced+concrete+design+NSCP+Philippines", "d": "2027-08-02"}, {"id": 171, "g": "PSAD", "m": "Reinforced concrete", "t": "Slender columns", "u": "https://www.youtube.com/results?search_query=reinforced+concrete+design+NSCP+Philippines", "d": "2027-08-02"}, {"id": 172, "g": "PSAD", "m": "Reinforced concrete", "t": "Isolated footings", "u": "https://www.youtube.com/results?search_query=reinforced+concrete+design+NSCP+Philippines", "d": "2027-08-02"}, {"id": 173, "g": "PSAD", "m": "Reinforced concrete", "t": "Combined footings", "u": "https://www.youtube.com/results?search_query=reinforced+concrete+design+NSCP+Philippines", "d": "2027-08-02"}, {"id": 174, "g": "PSAD", "m": "Reinforced concrete", "t": "Punching shear", "u": "https://www.youtube.com/results?search_query=reinforced+concrete+design+NSCP+Philippines", "d": "2027-08-02"}, {"id": 175, "g": "PSAD", "m": "Steel timber and prestressed concrete", "t": "Steel tension members", "u": "https://www.youtube.com/results?search_query=steel+design+NSCP+Philippines", "d": "2027-08-09"}, {"id": 176, "g": "PSAD", "m": "Steel timber and prestressed concrete", "t": "Net area and block shear", "u": "https://www.youtube.com/results?search_query=steel+design+NSCP+Philippines", "d": "2027-08-09"}, {"id": 177, "g": "PSAD", "m": "Steel timber and prestressed concrete", "t": "Compression members", "u": "https://www.youtube.com/results?search_query=steel+design+NSCP+Philippines", "d": "2027-08-09"}, {"id": 178, "g": "PSAD", "m": "Steel timber and prestressed concrete", "t": "Local buckling", "u": "https://www.youtube.com/results?search_query=steel+design+NSCP+Philippines", "d": "2027-08-09"}, {"id": 179, "g": "PSAD", "m": "Steel timber and prestressed concrete", "t": "Flexural members", "u": "https://www.youtube.com/results?search_query=steel+design+NSCP+Philippines", "d": "2027-08-09"}, {"id": 180, "g": "PSAD", "m": "Steel timber and prestressed concrete", "t": "Lateral torsional buckling", "u": "https://www.youtube.com/results?search_query=steel+design+NSCP+Philippines", "d": "2027-08-09"}, {"id": 181, "g": "PSAD", "m": "Steel timber and prestressed concrete", "t": "Shear strength", "u": "https://www.youtube.com/results?search_query=steel+design+NSCP+Philippines", "d": "2027-08-16"}, {"id": 182, "g": "PSAD", "m": "Steel timber and prestressed concrete", "t": "Beam columns", "u": "https://www.youtube.com/results?search_query=steel+design+NSCP+Philippines", "d": "2027-08-16"}, {"id": 183, "g": "PSAD", "m": "Steel timber and prestressed concrete", "t": "Bolted connections", "u": "https://www.youtube.com/results?search_query=steel+design+NSCP+Philippines", "d": "2027-08-16"}, {"id": 184, "g": "PSAD", "m": "Steel timber and prestressed concrete", "t": "Welded connections", "u": "https://www.youtube.com/results?search_query=steel+design+NSCP+Philippines", "d": "2027-08-16"}, {"id": 185, "g": "PSAD", "m": "Steel timber and prestressed concrete", "t": "Timber stresses and adjustments", "u": "https://www.youtube.com/results?search_query=steel+design+NSCP+Philippines", "d": "2027-08-16"}, {"id": 186, "g": "PSAD", "m": "Steel timber and prestressed concrete", "t": "Prestress concepts", "u": "https://www.youtube.com/results?search_query=steel+design+NSCP+Philippines", "d": "2027-08-23"}, {"id": 187, "g": "PSAD", "m": "Steel timber and prestressed concrete", "t": "Transfer and service stresses", "u": "https://www.youtube.com/results?search_query=steel+design+NSCP+Philippines", "d": "2027-08-23"}, {"id": 188, "g": "PSAD", "m": "Steel timber and prestressed concrete", "t": "Prestress losses", "u": "https://www.youtube.com/results?search_query=steel+design+NSCP+Philippines", "d": "2027-08-23"}, {"id": 189, "g": "PSAD", "m": "Steel timber and prestressed concrete", "t": "Prestressed flexural strength", "u": "https://www.youtube.com/results?search_query=steel+design+NSCP+Philippines", "d": "2027-08-23"}, {"id": 190, "g": "PSAD", "m": "Steel timber and prestressed concrete", "t": "Structural load paths and code checks", "u": "https://www.youtube.com/results?search_query=steel+design+NSCP+Philippines", "d": "2027-08-23"}, {"id": 191, "g": "MSTE", "m": "Surveying", "t": "Distance measurement and corrections", "u": "https://www.youtube.com/results?search_query=NPTEL+surveying", "d": "2027-08-23"}, {"id": 192, "g": "MSTE", "m": "Surveying", "t": "Bearings and azimuths", "u": "https://www.youtube.com/results?search_query=NPTEL+surveying", "d": "2027-08-23"}, {"id": 193, "g": "MSTE", "m": "Surveying", "t": "Differential leveling", "u": "https://www.youtube.com/results?search_query=NPTEL+surveying", "d": "2027-08-23"}, {"id": 194, "g": "MSTE", "m": "Surveying", "t": "Profile leveling", "u": "https://www.youtube.com/results?search_query=NPTEL+surveying", "d": "2027-08-23"}, {"id": 195, "g": "MSTE", "m": "Surveying", "t": "Trigonometric leveling", "u": "https://www.youtube.com/results?search_query=NPTEL+surveying", "d": "2027-08-23"}, {"id": 196, "g": "MSTE", "m": "Surveying", "t": "Traverse latitude and departure", "u": "https://www.youtube.com/results?search_query=NPTEL+surveying", "d": "2027-08-23"}, {"id": 197, "g": "MSTE", "m": "Surveying", "t": "Traverse adjustment", "u": "https://www.youtube.com/results?search_query=NPTEL+surveying", "d": "2027-08-30"}, {"id": 198, "g": "MSTE", "m": "Surveying", "t": "Coordinate area", "u": "https://www.youtube.com/results?search_query=NPTEL+surveying", "d": "2027-08-30"}, {"id": 199, "g": "MSTE", "m": "Surveying", "t": "Stadia and tacheometry", "u": "https://www.youtube.com/results?search_query=NPTEL+surveying", "d": "2027-08-30"}, {"id": 200, "g": "MSTE", "m": "Surveying", "t": "Contours", "u": "https://www.youtube.com/results?search_query=NPTEL+surveying", "d": "2027-08-30"}, {"id": 201, "g": "MSTE", "m": "Surveying", "t": "Earthwork volumes", "u": "https://www.youtube.com/results?search_query=NPTEL+surveying", "d": "2027-08-30"}, {"id": 202, "g": "MSTE", "m": "Surveying", "t": "Construction layout", "u": "https://www.youtube.com/results?search_query=NPTEL+surveying", "d": "2027-08-30"}, {"id": 203, "g": "MSTE", "m": "Surveying", "t": "Total station and GNSS concepts", "u": "https://www.youtube.com/results?search_query=NPTEL+surveying", "d": "2027-09-06"}, {"id": 204, "g": "MSTE", "m": "Surveying", "t": "Horizontal simple curves", "u": "https://www.youtube.com/results?search_query=NPTEL+surveying", "d": "2027-09-06"}, {"id": 205, "g": "MSTE", "m": "Surveying", "t": "Compound and reverse curves", "u": "https://www.youtube.com/results?search_query=NPTEL+surveying", "d": "2027-09-06"}, {"id": 206, "g": "MSTE", "m": "Surveying", "t": "Spiral curves", "u": "https://www.youtube.com/results?search_query=NPTEL+surveying", "d": "2027-09-06"}, {"id": 207, "g": "MSTE", "m": "Surveying", "t": "Vertical curves", "u": "https://www.youtube.com/results?search_query=NPTEL+surveying", "d": "2027-09-06"}, {"id": 208, "g": "MSTE", "m": "Highway and transportation", "t": "Road classification", "u": "https://www.youtube.com/results?search_query=NPTEL+transportation+engineering", "d": "2027-09-13"}, {"id": 209, "g": "MSTE", "m": "Highway and transportation", "t": "Geometric design", "u": "https://www.youtube.com/results?search_query=NPTEL+transportation+engineering", "d": "2027-09-13"}, {"id": 210, "g": "MSTE", "m": "Highway and transportation", "t": "Stopping sight distance", "u": "https://www.youtube.com/results?search_query=NPTEL+transportation+engineering", "d": "2027-09-13"}, {"id": 211, "g": "MSTE", "m": "Highway and transportation", "t": "Passing sight distance", "u": "https://www.youtube.com/results?search_query=NPTEL+transportation+engineering", "d": "2027-09-13"}, {"id": 212, "g": "MSTE", "m": "Highway and transportation", "t": "Superelevation", "u": "https://www.youtube.com/results?search_query=NPTEL+transportation+engineering", "d": "2027-09-13"}, {"id": 213, "g": "MSTE", "m": "Highway and transportation", "t": "Grades and alignment", "u": "https://www.youtube.com/results?search_query=NPTEL+transportation+engineering", "d": "2027-09-20"}, {"id": 214, "g": "MSTE", "m": "Highway and transportation", "t": "Traffic speed flow density", "u": "https://www.youtube.com/results?search_query=NPTEL+transportation+engineering", "d": "2027-09-20"}, {"id": 215, "g": "MSTE", "m": "Highway and transportation", "t": "Capacity and level of service", "u": "https://www.youtube.com/results?search_query=NPTEL+transportation+engineering", "d": "2027-09-20"}, {"id": 216, "g": "MSTE", "m": "Highway and transportation", "t": "Traffic studies", "u": "https://www.youtube.com/results?search_query=NPTEL+transportation+engineering", "d": "2027-09-20"}, {"id": 217, "g": "MSTE", "m": "Highway and transportation", "t": "Signal timing", "u": "https://www.youtube.com/results?search_query=NPTEL+transportation+engineering", "d": "2027-09-20"}, {"id": 218, "g": "MSTE", "m": "Highway and transportation", "t": "Flexible pavement", "u": "https://www.youtube.com/results?search_query=NPTEL+transportation+engineering", "d": "2027-09-27"}, {"id": 219, "g": "MSTE", "m": "Highway and transportation", "t": "Rigid pavement", "u": "https://www.youtube.com/results?search_query=NPTEL+transportation+engineering", "d": "2027-09-27"}, {"id": 220, "g": "MSTE", "m": "Highway and transportation", "t": "Subgrade and CBR", "u": "https://www.youtube.com/results?search_query=NPTEL+transportation+engineering", "d": "2027-09-27"}, {"id": 221, "g": "MSTE", "m": "Highway and transportation", "t": "Highway drainage", "u": "https://www.youtube.com/results?search_query=NPTEL+transportation+engineering", "d": "2027-09-27"}, {"id": 222, "g": "MSTE", "m": "Highway and transportation", "t": "Rail and transport planning basics", "u": "https://www.youtube.com/results?search_query=NPTEL+transportation+engineering", "d": "2027-09-27"}, {"id": 223, "g": "MSTE", "m": "Construction materials and management", "t": "Cement and aggregates", "u": "https://www.youtube.com/results?search_query=NPTEL+construction+planning+management", "d": "2027-10-04"}, {"id": 224, "g": "MSTE", "m": "Construction materials and management", "t": "Concrete mix and water cement ratio", "u": "https://www.youtube.com/results?search_query=NPTEL+construction+planning+management", "d": "2027-10-04"}, {"id": 225, "g": "MSTE", "m": "Construction materials and management", "t": "Slump and compression tests", "u": "https://www.youtube.com/results?search_query=NPTEL+construction+planning+management", "d": "2027-10-04"}, {"id": 226, "g": "MSTE", "m": "Construction materials and management", "t": "Steel and timber properties", "u": "https://www.youtube.com/results?search_query=NPTEL+construction+planning+management", "d": "2027-10-04"}, {"id": 227, "g": "MSTE", "m": "Construction materials and management", "t": "Asphalt testing", "u": "https://www.youtube.com/results?search_query=NPTEL+construction+planning+management", "d": "2027-10-04"}, {"id": 228, "g": "MSTE", "m": "Construction materials and management", "t": "Earthwork quantities", "u": "https://www.youtube.com/results?search_query=NPTEL+construction+planning+management", "d": "2027-10-04"}, {"id": 229, "g": "MSTE", "m": "Construction materials and management", "t": "Concrete and formwork estimates", "u": "https://www.youtube.com/results?search_query=NPTEL+construction+planning+management", "d": "2027-10-04"}, {"id": 230, "g": "MSTE", "m": "Construction materials and management", "t": "Rebar quantity takeoff", "u": "https://www.youtube.com/results?search_query=NPTEL+construction+planning+management", "d": "2027-10-11"}, {"id": 231, "g": "MSTE", "m": "Construction materials and management", "t": "Masonry estimates", "u": "https://www.youtube.com/results?search_query=NPTEL+construction+planning+management", "d": "2027-10-11"}, {"id": 232, "g": "MSTE", "m": "Construction materials and management", "t": "Labor and equipment productivity", "u": "https://www.youtube.com/results?search_query=NPTEL+construction+planning+management", "d": "2027-10-11"}, {"id": 233, "g": "MSTE", "m": "Construction materials and management", "t": "Unit cost estimates", "u": "https://www.youtube.com/results?search_query=NPTEL+construction+planning+management", "d": "2027-10-11"}, {"id": 234, "g": "MSTE", "m": "Construction materials and management", "t": "Construction sequencing", "u": "https://www.youtube.com/results?search_query=NPTEL+construction+planning+management", "d": "2027-10-11"}, {"id": 235, "g": "MSTE", "m": "Construction materials and management", "t": "CPM forward and backward pass", "u": "https://www.youtube.com/results?search_query=NPTEL+construction+planning+management", "d": "2027-10-11"}, {"id": 236, "g": "MSTE", "m": "Construction materials and management", "t": "Float and critical path", "u": "https://www.youtube.com/results?search_query=NPTEL+construction+planning+management", "d": "2027-10-11"}, {"id": 237, "g": "MSTE", "m": "Construction materials and management", "t": "PERT", "u": "https://www.youtube.com/results?search_query=NPTEL+construction+planning+management", "d": "2027-10-18"}, {"id": 238, "g": "MSTE", "m": "Construction materials and management", "t": "Project crashing", "u": "https://www.youtube.com/results?search_query=NPTEL+construction+planning+management", "d": "2027-10-18"}, {"id": 239, "g": "MSTE", "m": "Construction materials and management", "t": "Contracts and procurement basics", "u": "https://www.youtube.com/results?search_query=NPTEL+construction+planning+management", "d": "2027-10-18"}, {"id": 240, "g": "MSTE", "m": "Construction materials and management", "t": "Quality assurance", "u": "https://www.youtube.com/results?search_query=NPTEL+construction+planning+management", "d": "2027-10-18"}, {"id": 241, "g": "MSTE", "m": "Construction materials and management", "t": "Occupational safety principles", "u": "https://www.youtube.com/results?search_query=NPTEL+construction+planning+management", "d": "2027-10-18"}, {"id": 242, "g": "MSTE", "m": "Construction materials and management", "t": "Professional ethics and RA 544", "u": "https://www.youtube.com/results?search_query=NPTEL+construction+planning+management", "d": "2027-10-18"}]; const $=id=>document.getElementById(id);let state={topics:{},logs:{},mocks:[]};try{state=JSON.parse(localStorage.getItem('cele28')||'null')||state}catch(e){};const defaults={center:'GERTC or RI',online:'2027-06-01',cebu:'2027-10-01',exam:'2028-03-01',weekday:90,sunday:120,pauses:''};const keys=Object.keys(defaults);function init(){state.config={...defaults,...state.config};state.passes=state.passes||[{},{}];state.checks=state.checks||{};for(let k of keys)$(k).value=state.config[k]}init();function settings(){let c=Object.fromEntries(keys.map(k=>[k,$(k).value]));if(!(c.online>'2026-12-16'&&c.cebu>c.online&&c.exam>c.cebu)||+c.weekday<90||+c.sunday<120||+c.weekday>240||+c.sunday>360)return alert('Check chronological dates and study targets');state.config=c;save()}function records(){return +$('pass').value===0?state.topics:state.passes[+$('pass').value-1]}function schedule(){let c=state.config,i=+$('pass').value,start=['2026-12-16',c.online,c.cebu][i],end=[c.online,c.cebu,c.exam][i],pause=new Set(c.pauses.split(/\s+/)),r=records(),map={},summary=[];for(let g of ['MSTE','PSAD','HGE']){let days=[],allowed={MSTE:[1,4],PSAD:[2,5],HGE:[3,0]}[g];for(let d=new Date(start+'T12:00');d<new Date(end+'T12:00');d.setDate(d.getDate()+1)){let k=localDate(d);if(allowed.includes(d.getDay())&&!pause.has(k))days.push(k)}let future=days.filter(d=>d>=date()),pool=future.length?future:days,remaining=topics.filter(t=>t.g===g&&!r[t.id]?.level);remaining.forEach((t,j)=>map[t.id]=pool[Math.min(pool.length-1,Math.floor(j*pool.length/Math.max(1,remaining.length)))]||end);summary.push(g+': '+remaining.length+' untouched / '+future.length+' remaining sessions'+(future.length?' ('+(remaining.length/future.length).toFixed(1)+' topics/session)':''));}topics.forEach(t=>{if(!map[t.id])map[t.id]=r[t.id]?.scheduled||start});$('pace').textContent=summary.join(' · ')+'. Mon/Thu MSTE; Tue/Fri PSAD; Wed/Sun HGE. Sunday: first 60 min HGE, remaining time mixed assessment (no flashcard time). Saturday: flashcards only.';return map}function localDate(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}const date=()=>{let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};$('day').value=$('mockdate').value=date();function save(){try{localStorage.setItem('cele28',JSON.stringify(state))}catch(e){alert('Local saving unavailable. Export backup before closing.')}render()}function el(tag,txt){let e=document.createElement(tag);e.textContent=txt;return e}function render(){let r=records(), dates=schedule(),c=state.config; $('phase').textContent='Current stage: '+(date()<c.online?'Independent study':date()<c.cebu?'Online review':date()<c.exam?'Cebu review':'Exam / final preparation');$('checks').replaceChildren();for(let text of ['Confirm GERTC or RI online schedule and recording access','Confirm June graduation and school clearance','Complete first-cycle diagnostic and preboards','Confirm Cebu class schedule and enrollment','Arrange Cebu travel and accommodation with family or trusted adult','Verify PRC eligibility, filing dates, code editions and calculator rules']){let l=el('label',''),b=el('input','');b.type='checkbox';b.checked=!!state.checks[text];b.onchange=()=>{state.checks[text]=b.checked;save()};l.append(b,document.createTextNode(text));$('checks').append(l)}let done=topics.filter(t=>r[t.id]?.level==3).length;$('stats').textContent=`${done}/243 mastered (${Math.round(done/243*100)}%) · `+['MSTE','PSAD','HGE'].map(g=>g+': '+topics.filter(t=>t.g==g&&r[t.id]?.level==3).length+'/'+topics.filter(t=>t.g==g).length).join(' · ');$('bar').value=done;renderHome(r,dates,c);let dow=new Date().getDay();$('today').textContent=dow==6?'Today: flashcards only.':`Today: ${dow==0?c.sunday:c.weekday} minutes · ${["HGE + mixed assessment","MSTE","PSAD","HGE","MSTE","PSAD","Flashcards"][dow]}. Concepts → problems → error log.`;let end=new Date();end.setDate(end.getDate()+((7-end.getDay())%7));let cutoff=localDate(end);$('list').replaceChildren();for(let t of [...topics].sort((a,b)=>dates[a.id].localeCompare(dates[b.id])||a.id-b.id)){let s=r[t.id]||{};if($('group').value!='All'&&t.g!=$('group').value||$('filter').value=='now'&&dates[t.id]>cutoff||$('filter').value=='weak'&&s.level==3||$('filter').value=='backlog'&&(!s.level||s.level==3)||!(t.t+' '+t.m).toLowerCase().includes($('search').value.toLowerCase()))continue;let a=el('article','');a.append(el('small',t.g+' / '+t.m+' · Planned '+dates[t.id]),el('h3',t.t));let link=el('a','Open learning resource');link.href=t.u;link.target='_blank';a.append(link);let searchLink=el('a',' · Find topic-specific lesson');searchLink.href='https://www.youtube.com/results?search_query='+encodeURIComponent(t.m+' '+t.t+' civil engineering worked examples');searchLink.target='_blank';a.append(searchLink);let sel=el('select','');['Not started','Learned','Practiced independently','Mastered (delayed test ≥85%)'].forEach((v,i)=>{let o=el('option',v);o.value=i;sel.append(o)});sel.value=s.level||0;sel.onchange=()=>{r[t.id]={...s,level:+sel.value,scheduled:dates[t.id]};save()};let l=el('label','Mastery: ');l.append(sel);a.append(l);let note=el('textarea','');note.placeholder='Errors, RemNote reference, delayed test score';note.value=s.note||'';note.onchange=()=>{r[t.id]={...r[t.id],note:note.value};try{localStorage.setItem('cele28',JSON.stringify(state))}catch(e){}};a.append(note);$('list').append(a)}let logs=Object.entries(state.logs);let total=logs.reduce((a,[d,v])=>a+v.mins,0);$('logstats').textContent=`${logs.length} logged days · ${(total/60).toFixed(1)} hours`;$('history').replaceChildren(...logs.sort().reverse().map(([d,v])=>el('p',`${d}: ${v.mins} min · ${v.correct}/${v.solved} correct`)));$('mocklist').replaceChildren(...state.mocks.map(v=>el('p',`${v.d} (${v.cycle||"Unspecified"}): PSAD ${v.p}% / MSTE ${v.m}% / HGE ${v.h}% — weighted ${(v.p*.35+v.m*.35+v.h*.30).toFixed(2)}%`)))}function logDay(){let d=$('day').value, v={};for(let k of ['mins','solved','correct'])v[k]=+$(k).value;if(!d||Object.values(v).some(x=>x<0)||v.correct>v.solved)return alert('Check entries');if(new Date(d+'T12:00').getDay()==6&&(v.solved||v.mins||v.correct))return alert('Saturday is flashcards only; no focused study log');state.logs[d]=v;save()}function mock(){let v={d:$('mockdate').value,cycle:$('mockpass').value};for(let k of ['p','m','h']){if($(k).value===''||+$(k).value<0||+$(k).value>100)return alert('Enter all three percentages');v[k]=+$(k).value}state.mocks.push(v);save()}function backup(){let a=el('a','');a.href=URL.createObjectURL(new Blob([JSON.stringify(state)],{type:'application/json'}));a.download='cele-backup.json';a.click()}$('restore').onchange=async()=>{try{let v=JSON.parse(await $('restore').files[0].text());if(!v.topics||!v.logs||!Array.isArray(v.mocks))throw Error();state=v;init();save()}catch(e){alert('Invalid backup')}};let elapsed=0, started=0;function seconds(){return elapsed+(started?Math.floor((Date.now()-started)/1000):0)}function tick(){let n=seconds();$('clock').textContent=[Math.floor(n/3600),Math.floor(n/60)%60,n%60].map(x=>String(x).padStart(2,'0')).join(':')}function toggleTimer(){if(new Date().getDay()===6)return;if(started){elapsed=seconds();started=0}else started=Date.now();$('startTimer').textContent=started?'Pause focus':'Resume focus';tick()}function resetTimer(){elapsed=0;started=0;$('startTimer').textContent='Start focus';tick()}function finishTimer(){if(started)toggleTimer();let n=Math.floor(seconds()/60);if(!n)return alert('Complete at least one focused minute first.');$('day').value=date();$('mins').value=(+state.logs[date()]?.mins||0)+n;location.hash='log';resetTimer()}setInterval(tick,1000);function toggleTheme(){let dark=document.documentElement.dataset.theme==='dark';document.documentElement.dataset.theme=dark?'light':'dark';localStorage.setItem('cele-theme',dark?'light':'dark')}document.documentElement.dataset.theme=localStorage.getItem('cele-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');function renderHome(r,dates,c){let dow=new Date().getDay(),g=['HGE','MSTE','PSAD','HGE','MSTE','PSAD',''][dow],sat=dow===6,target=dow===0?+c.sunday:+c.weekday;$('mission').textContent=sat?'Saturday · Rest day':g+(dow===0?' + mixed assessment':' · Focus session');$('missiondetail').textContent=sat?'RemNote only. No focused study required.':target+' focused minutes · flashcards and breaks excluded';document.querySelector('.timer').hidden=sat;$('dailyTopics').replaceChildren();if(!sat){let due=topics.filter(t=>t.g===g&&dates[t.id]<=date()&&!r[t.id]?.level).slice(0,4);if(!due.length)due=topics.filter(t=>t.g===g&&!r[t.id]?.level).slice(0,2);for(let t of due){let a=el('a',t.t+' ↗');a.href=t.u;a.target='_blank';a.rel='noopener';$('dailyTopics').append(a)}}let now=new Date(),mon=new Date(now);mon.setDate(now.getDate()-((now.getDay()+6)%7));let week=Object.entries(state.logs).filter(([d])=>d>=localDate(mon)&&d<=date()&&new Date(d+'T12:00').getDay()!==6).reduce((a,[d,v])=>a+(+v.mins||0),0);$('overview').replaceChildren();for(let [label,value] of [['Focused this week',week+' / '+(5*c.weekday+ +c.sunday)+' min'],['Current pass',['Independent','Online','Cebu'][+$('pass').value]],...['MSTE','PSAD','HGE'].map(g=>[g+' mastered',topics.filter(t=>t.g===g&&r[t.id]?.level===3).length+' / '+topics.filter(t=>t.g===g).length])]){let tile=el('div','');tile.append(el('small',label),el('strong',value));$('overview').append(tile)}};for(let k of ['group','filter','search','pass'])$(k).oninput=render;render();</script></html>
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0f131c;
+      --card: #181e2b;
+      --ink: #eef2f9;
+      --muted: #98a4bc;
+      --line: #2a3347;
+      --accent: #60a5fa;
+      --accent-hover: #3b82f6;
+      --soft: #1e2b45;
+      --success-bg: #064e3b;
+      --success-ink: #6ee7b7;
+      --warn-bg: #451a03;
+      --warn-ink: #fcd34d;
+      --danger-bg: #450a0a;
+      --danger-ink: #fca5a5;
+    }
+
+    html {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-bottom: calc(84px + env(safe-area-inset-bottom));
+    }
+
+    /* Theme-aware utility helpers */
+    .surface { background-color: var(--card); border: 1px solid var(--line); }
+    .surface-soft { background-color: var(--soft); }
+    .text-ink { color: var(--ink); }
+    .text-muted { color: var(--muted); }
+    .text-accent { color: var(--accent); }
+    .border-line { border-color: var(--line); }
+    .bg-accent { background-color: var(--accent); color: #ffffff; }
+    .bg-accent:hover { background-color: var(--accent-hover); }
+
+    /* Phone-first touch targets & inputs */
+    button, a, input, select, textarea {
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    input, select, textarea {
+      background-color: var(--card);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      min-height: 44px;
+    }
+
+    input:focus, select:focus, textarea:focus, button:focus-visible, a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Sticky nav scrollbar hiding */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Tab active state */
+    .nav-tab {
+      color: var(--muted);
+      min-height: 44px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .nav-tab:hover {
+      background-color: var(--soft);
+      color: var(--accent);
+    }
+    .nav-tab.active {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Progress bar */
+    progress {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      background-color: var(--line);
+    }
+    progress::-webkit-progress-bar { background-color: var(--line); border-radius: 999px; }
+    progress::-webkit-progress-value { background-color: var(--accent); border-radius: 999px; transition: width 0.3s ease; }
+    progress::-moz-progress-bar { background-color: var(--accent); border-radius: 999px; }
+
+    /* Toast animation */
+    #toast {
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease;
+    }
+    #toast.hidden-toast {
+      transform: translate(-50%, 120%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Views */
+    .view-page { display: none; }
+    .view-page.active-view { display: block; animation: fadeIn 0.18s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- Main Centered Container -->
+  <div class="max-w-5xl mx-auto px-3 sm:px-6 pt-4 sm:pt-6">
+
+    <!-- Compact App Header -->
+    <header class="flex items-center justify-between gap-3 mb-4">
+      <div>
+        <div class="text-[11px] font-bold tracking-[0.14em] uppercase text-muted">Your Road to March 2028</div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
+          Study HQ <span class="text-accent text-base sm:text-lg font-bold">6.0</span>
+        </h1>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="headerPassBadge" class="hidden sm:inline-flex items-center px-3 py-1.5 rounded-full text-xs font-semibold surface-soft text-accent">
+          Independent
+        </span>
+        <button id="themeBtn" onclick="toggleTheme()" class="surface rounded-xl px-3.5 min-h-[44px] text-xs font-semibold text-ink hover:opacity-90 flex items-center gap-1.5" aria-label="Toggle dark or light appearance">
+          <span id="themeIcon">◐</span>
+          <span class="hidden sm:inline">Appearance</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Sticky Multi-Page Navigation Bar -->
+    <nav aria-label="Primary Navigation" class="sticky top-2 z-30 surface rounded-2xl p-1.5 mb-5 shadow-sm flex items-center gap-1 overflow-x-auto no-scrollbar">
+      <a href="#focus" data-tab="focus" class="nav-tab flex-1 min-w-fit flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold whitespace-nowrap">
+        <span>Focus</span>
+      </a>
+      <a href="#roadmap" data-tab="roadmap" class="nav-tab flex-1 min-w-fit flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold whitespace-nowrap">
+        <span>Topics</span>
+      </a>
+      <a href="#log" data-tab="log" class="nav-tab flex-1 min-w-fit flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold whitespace-nowrap">
+        <span>Log &amp; Progress</span>
+      </a>
+      <a href="#assess" data-tab="assess" class="nav-tab flex-1 min-w-fit flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold whitespace-nowrap">
+        <span>Preboards</span>
+      </a>
+      <a href="#settings" data-tab="settings" class="nav-tab flex-1 min-w-fit flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold whitespace-nowrap">
+        <span>Settings</span>
+      </a>
+    </nav>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 1: FOCUS (AT A GLANCE — DEFAULT VIEW)                -->
+    <!-- ========================================================= -->
+    <main id="view-focus" class="view-page space-y-4">
+
+      <!-- Compact Mission & Weekly Progress Strip -->
+      <section class="surface-soft rounded-2xl p-4 sm:p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <span class="text-[11px] font-bold tracking-[0.14em] uppercase text-accent">Today's Mission</span>
+              <span id="focusPassBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold surface text-ink">Independent</span>
+            </div>
+            <h2 id="focusMissionTitle" class="text-xl sm:text-2xl font-extrabold tracking-tight text-ink"></h2>
+            <p id="focusMissionSub" class="text-sm text-muted mt-0.5"></p>
+          </div>
+          <!-- Sleek Weekly Minutes Progress -->
+          <div class="surface rounded-xl p-3 sm:min-w-[220px]">
+            <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+              <span class="text-muted">Weekly focus</span>
+              <span id="focusWeekText" class="text-ink">0 / 570 min</span>
+            </div>
+            <progress id="focusWeekBar" max="570" value="0"></progress>
+          </div>
+        </div>
+
+        <!-- Quick Subject Switcher Pills -->
+        <div class="mt-4 pt-3 border-t border-line/60 flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold text-muted mr-1">Study queue:</span>
+          <div id="focusSubjectPills" class="flex flex-wrap gap-1.5"></div>
+        </div>
+      </section>
+
+      <!-- Saturday Rest Day Card (Shown only on Saturdays) -->
+      <section id="saturdayCard" class="hidden surface rounded-2xl p-5 text-center space-y-2">
+        <div class="text-xs font-bold uppercase tracking-widest text-accent">Saturday · Rest &amp; Retention</div>
+        <h3 class="text-xl font-bold">Flashcards Only Today</h3>
+        <p class="text-sm text-muted max-w-md mx-auto">No focused study timer required. Review your due RemNote flashcards and recharge for Sunday's HGE + mixed assessment.</p>
+        <div class="pt-2">
+          <a href="https://www.remnote.com/" target="_blank" rel="noopener" class="inline-flex items-center justify-center bg-accent rounded-xl px-5 min-h-[44px] text-sm font-semibold">Open RemNote ↗</a>
+        </div>
+      </section>
+
+      <!-- Focused Study Timer Card -->
+      <section id="timerCard" class="surface rounded-2xl p-4 sm:p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div class="text-[11px] font-bold tracking-[0.14em] uppercase text-muted">Focused Study Timer</div>
+            <div id="clock" class="text-4xl sm:text-5xl font-bold tracking-tight tabular-nums mt-0.5">00:00:00</div>
+            <div class="text-xs text-muted mt-1">Pause during breaks. Flashcards are excluded.</div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="startTimer" onclick="toggleTimer()" class="bg-accent rounded-xl px-5 min-h-[44px] text-sm font-semibold flex-1 sm:flex-none">Start focus</button>
+            <button onclick="finishTimer()" class="surface-soft text-accent rounded-xl px-4 min-h-[44px] text-sm font-semibold flex-1 sm:flex-none">Add to log</button>
+            <button onclick="resetTimer()" class="surface rounded-xl px-4 min-h-[44px] text-sm font-semibold text-muted hover:text-ink">Reset</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Today's Study Queue (At a Glance) -->
+      <section class="space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-lg font-bold tracking-tight">Today's Study Queue</h3>
+            <p id="queueMeta" class="text-xs text-muted">Active topics due or next up. Tap Skip on easy/boring topics to pull the next one in.</p>
+          </div>
+          <a href="#roadmap" class="text-xs font-semibold text-accent hover:underline whitespace-nowrap">Manage all →</a>
+        </div>
+        <div id="focusQueue" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </section>
+
+      <!-- Up Next Peek (Next 3 Upcoming Active Topics) -->
+      <section id="upNextSection" class="surface rounded-2xl p-4 sm:p-5">
+        <details open>
+          <summary class="cursor-pointer list-none flex items-center justify-between gap-2 select-none">
+            <div>
+              <h3 class="text-sm font-bold tracking-tight">Up Next Peek</h3>
+              <p class="text-xs text-muted">Preview &amp; skip easy upcoming topics before you start.</p>
+            </div>
+            <span class="text-xs font-semibold text-accent">Toggle ▾</span>
+          </summary>
+          <div id="upNextList" class="mt-3 space-y-2"></div>
+        </details>
+      </section>
+
+      <!-- Compact RemNote Reminder Strip -->
+      <aside class="surface rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <strong class="text-sm font-bold">Daily RemNote reminder</strong>
+          <p class="text-xs text-muted">Review your due flashcards separately from focused study.</p>
+        </div>
+        <a href="https://www.remnote.com/" target="_blank" rel="noopener" class="surface-soft text-accent rounded-xl px-4 min-h-[44px] inline-flex items-center justify-center text-sm font-semibold whitespace-nowrap">
+          Open RemNote ↗
+        </a>
+      </aside>
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 2: TOPICS (FULL ROADMAP & SKIP MANAGER)              -->
+    <!-- ========================================================= -->
+    <main id="view-roadmap" class="view-page space-y-4">
+      <section class="surface rounded-2xl p-4 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-xl font-bold tracking-tight">Topic Roadmap &amp; Skip Manager</h2>
+            <p class="text-xs text-muted">Skip easy or already-mastered topics (like basic Math) to keep your schedule focused.</p>
+          </div>
+          <span id="roadmapCount" class="text-xs font-semibold text-muted"></span>
+        </div>
+
+        <!-- Filters -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <select id="group" class="rounded-xl px-3 text-sm font-medium">
+            <option value="All">All subjects</option>
+            <option value="MSTE">MSTE</option>
+            <option value="PSAD">PSAD</option>
+            <option value="HGE">HGE</option>
+          </select>
+          <select id="filter" class="rounded-xl px-3 text-sm font-medium">
+            <option value="active">Active (Not skipped)</option>
+            <option value="now">Due through this week</option>
+            <option value="weak">Not mastered (Active)</option>
+            <option value="backlog">Started / In progress</option>
+            <option value="mastered">Mastered (≥85%)</option>
+            <option value="skipped">Skipped topics</option>
+            <option value="all">All topics (incl. skipped)</option>
+          </select>
+          <input id="search" type="search" placeholder="Search topic or module..." class="rounded-xl px-3.5 text-sm">
+        </div>
+
+        <!-- Quick-Skip Easy Modules Helper Bar -->
+        <details id="quickSkipBar" class="surface-soft rounded-2xl p-3.5 sm:p-4">
+          <summary class="cursor-pointer list-none flex items-center justify-between gap-2 select-none">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-accent">Quick-Skip Easy Modules</span>
+              <p class="text-xs text-muted mt-0.5">Skip or restore entire modules (e.g., Algebra, Trigonometry) in one tap.</p>
+            </div>
+            <span class="text-xs font-semibold text-accent whitespace-nowrap">Show / Hide ▾</span>
+          </summary>
+          <div id="moduleSkipGrid" class="mt-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2"></div>
+        </details>
+
+        <!-- Topic Cards Grid -->
+        <div id="list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </section>
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 3: LOG & PROGRESS                                    -->
+    <!-- ========================================================= -->
+    <main id="view-log" class="view-page space-y-4">
+      <!-- Mastery Dashboard -->
+      <section class="surface rounded-2xl p-4 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-xl font-bold tracking-tight">Mastery Dashboard</h2>
+            <p id="stats" class="text-sm text-muted mt-0.5"></p>
+          </div>
+          <span id="todaySummary" class="text-xs font-semibold surface-soft text-accent px-3 py-1.5 rounded-full self-start sm:self-auto"></span>
+        </div>
+        <progress id="bar" max="243" value="0"></progress>
+        <div id="overview" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5"></div>
+      </section>
+
+      <!-- Daily Study Log -->
+      <section class="surface rounded-2xl p-4 sm:p-6 space-y-4">
+        <div>
+          <h2 class="text-xl font-bold tracking-tight">Daily Study Log</h2>
+          <p id="logstats" class="text-sm text-muted mt-0.5"></p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+          <input type="date" id="day" class="rounded-xl px-3 text-sm">
+          <input type="number" id="mins" min="0" placeholder="Focused minutes" class="rounded-xl px-3 text-sm">
+          <input type="number" id="solved" min="0" placeholder="Problems attempted" class="rounded-xl px-3 text-sm">
+          <input type="number" id="correct" min="0" placeholder="Correct" class="rounded-xl px-3 text-sm">
+          <button onclick="logDay()" class="bg-accent rounded-xl px-4 min-h-[44px] text-sm font-semibold">Save day</button>
+        </div>
+        <div id="history" class="space-y-1.5 max-h-80 overflow-y-auto pr-1"></div>
+      </section>
+
+      <!-- Backup & Restore -->
+      <section class="surface rounded-2xl p-4 sm:p-6 space-y-3">
+        <h2 class="text-lg font-bold tracking-tight">Backup &amp; Restore</h2>
+        <div class="flex flex-wrap items-center gap-3">
+          <button onclick="backup()" class="bg-accent rounded-xl px-4 min-h-[44px] text-sm font-semibold">Export backup (.json)</button>
+          <label class="surface rounded-xl px-4 min-h-[44px] inline-flex items-center gap-2 text-sm font-semibold cursor-pointer hover:opacity-90">
+            <span>Restore backup</span>
+            <input type="file" id="restore" accept=".json" class="hidden">
+          </label>
+        </div>
+        <p class="text-xs text-muted">Saved locally in this browser (key: <code>cele28</code>). 100% compatible with v5.0 JSON backups. Export regularly.</p>
+      </section>
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 4: PREBOARDS                                         -->
+    <!-- ========================================================= -->
+    <main id="view-assess" class="view-page space-y-4">
+      <section class="surface rounded-2xl p-4 sm:p-6 space-y-4">
+        <div>
+          <h2 class="text-xl font-bold tracking-tight">Review Cycle Assessments &amp; Mock Exams</h2>
+          <p class="text-xs text-muted mt-0.5">CELE Weighted Formula: PSAD 35% + MSTE 35% + HGE 30% (Passing ≥ 70%, Topnotcher ≥ 85%).</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5">
+          <select id="mockpass" class="rounded-xl px-3 text-sm font-medium">
+            <option>Independent</option>
+            <option>Online</option>
+            <option>Cebu</option>
+          </select>
+          <input type="date" id="mockdate" class="rounded-xl px-3 text-sm">
+          <input type="number" id="p" min="0" max="100" placeholder="PSAD %" class="rounded-xl px-3 text-sm">
+          <input type="number" id="m" min="0" max="100" placeholder="MSTE %" class="rounded-xl px-3 text-sm">
+          <input type="number" id="h" min="0" max="100" placeholder="HGE %" class="rounded-xl px-3 text-sm">
+          <button onclick="mock()" class="bg-accent rounded-xl px-4 min-h-[44px] text-sm font-semibold">Save mock</button>
+        </div>
+
+        <div id="mocklist" class="space-y-2"></div>
+      </section>
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 5: SETTINGS                                          -->
+    <!-- ========================================================= -->
+    <main id="view-settings" class="view-page space-y-4">
+      <section class="surface rounded-2xl p-4 sm:p-6 space-y-5">
+        <div>
+          <h2 class="text-xl font-bold tracking-tight">Flexible Review Calendar</h2>
+          <p class="text-xs text-muted mt-0.5">Dates are provisional until GERTC or RI confirms enrollment. Changing dates preserves all topic records.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <label class="block text-xs font-semibold text-muted">
+            Review center
+            <select id="center" class="mt-1 w-full rounded-xl px-3 text-sm">
+              <option>GERTC or RI</option>
+              <option>Undecided</option>
+              <option>GERTC</option>
+              <option>RI</option>
+            </select>
+          </label>
+          <label class="block text-xs font-semibold text-muted">
+            Online opening
+            <input type="date" id="online" class="mt-1 w-full rounded-xl px-3 text-sm">
+          </label>
+          <label class="block text-xs font-semibold text-muted">
+            Cebu opening
+            <input type="date" id="cebu" class="mt-1 w-full rounded-xl px-3 text-sm">
+          </label>
+          <label class="block text-xs font-semibold text-muted">
+            Exam planning date
+            <input type="date" id="exam" class="mt-1 w-full rounded-xl px-3 text-sm">
+          </label>
+          <label class="block text-xs font-semibold text-muted">
+            Weekday minutes (90–240)
+            <input type="number" id="weekday" min="90" max="240" class="mt-1 w-full rounded-xl px-3 text-sm">
+          </label>
+          <label class="block text-xs font-semibold text-muted">
+            Sunday minutes (120–360)
+            <input type="number" id="sunday" min="120" max="360" class="mt-1 w-full rounded-xl px-3 text-sm">
+          </label>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button onclick="settings()" class="bg-accent rounded-xl px-5 min-h-[44px] text-sm font-semibold">Save &amp; reschedule</button>
+          <span id="phase" class="text-xs font-semibold text-accent"></span>
+        </div>
+
+        <div class="surface-soft rounded-xl p-3.5">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-accent mb-1">Live Pacing Summary (Excludes Skipped Topics)</div>
+          <p id="pace" class="text-xs text-ink leading-relaxed"></p>
+        </div>
+
+        <div class="pt-2 border-t border-line">
+          <label class="block text-xs font-semibold text-muted max-w-sm">
+            Curriculum pass
+            <select id="pass" class="mt-1 w-full rounded-xl px-3 text-sm">
+              <option value="0">1 · Independent study</option>
+              <option value="1">2 · Online review</option>
+              <option value="2">3 · Cebu review</option>
+            </select>
+          </label>
+          <p class="text-xs text-muted mt-1.5">For formal review, use the topic search to match actual lectures; planned dates are pacing guides, not class schedules.</p>
+        </div>
+
+        <div class="pt-2 border-t border-line space-y-2">
+          <label class="block text-xs font-semibold text-muted">
+            Pause / school commitments (one date per line, YYYY-MM-DD)
+            <textarea id="pauses" rows="3" class="mt-1 w-full rounded-xl p-3 text-sm"></textarea>
+          </label>
+          <button onclick="settings()" class="surface-soft text-accent rounded-xl px-4 min-h-[44px] text-sm font-semibold">Apply pause dates</button>
+        </div>
+
+        <div class="pt-2 border-t border-line">
+          <h3 class="text-sm font-bold mb-2">Transition Checklist</h3>
+          <div id="checks" class="space-y-2"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Undo / Notification Toast Banner -->
+  <div id="toast" role="status" aria-live="polite" class="hidden-toast fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-24px)] max-w-md bg-[#161b26] text-white dark:bg-[#eef2f9] dark:text-[#161b26] rounded-2xl px-4 py-3 shadow-xl flex items-center justify-between gap-3">
+    <span id="toastMsg" class="text-sm font-medium leading-snug"></span>
+    <button id="toastAction" class="hidden shrink-0 px-3 py-1.5 rounded-lg bg-[#2563eb] text-white text-xs font-bold hover:opacity-90">Undo</button>
+  </div>
+
+  <script>
+    /* =====================================================================
+       1. COMPLETE 243 CELE TOPICS DATASET (VERBATIM)
+       ===================================================================== */
+    const topics=[{"id": 0, "g": "MSTE", "m": "Algebra and computation", "t": "Fractions and ratios", "u": "https://www.khanacademy.org/math", "d": "2026-12-21"}, {"id": 1, "g": "MSTE", "m": "Algebra and computation", "t": "Exponents and radicals", "u": "https://www.khanacademy.org/math", "d": "2026-12-21"}, {"id": 2, "g": "MSTE", "m": "Algebra and computation", "t": "Logarithms", "u": "https://www.khanacademy.org/math", "d": "2026-12-21"}, {"id": 3, "g": "MSTE", "m": "Algebra and computation", "t": "Linear and quadratic equations", "u": "https://www.khanacademy.org/math", "d": "2026-12-21"}, {"id": 4, "g": "MSTE", "m": "Algebra and computation", "t": "Systems of equations", "u": "https://www.khanacademy.org/math", "d": "2026-12-21"}, {"id": 5, "g": "MSTE", "m": "Algebra and computation", "t": "Polynomials and roots", "u": "https://www.khanacademy.org/math", "d": "2026-12-21"}, {"id": 6, "g": "MSTE", "m": "Algebra and computation", "t": "Sequences and series", "u": "https://www.khanacademy.org/math", "d": "2026-12-21"}, {"id": 7, "g": "MSTE", "m": "Algebra and computation", "t": "Complex numbers", "u": "https://www.khanacademy.org/math", "d": "2026-12-28"}, {"id": 8, "g": "MSTE", "m": "Algebra and computation", "t": "Matrices and determinants", "u": "https://www.khanacademy.org/math", "d": "2026-12-28"}, {"id": 9, "g": "MSTE", "m": "Algebra and computation", "t": "Units and dimensional analysis", "u": "https://www.khanacademy.org/math", "d": "2026-12-28"}, {"id": 10, "g": "MSTE", "m": "Trigonometry and geometry", "t": "Angle conversions", "u": "https://www.khanacademy.org/math", "d": "2027-01-04"}, {"id": 11, "g": "MSTE", "m": "Trigonometry and geometry", "t": "Trig identities", "u": "https://www.khanacademy.org/math", "d": "2027-01-04"}, {"id": 12, "g": "MSTE", "m": "Trigonometry and geometry", "t": "Sine and cosine laws", "u": "https://www.khanacademy.org/math", "d": "2027-01-04"}, {"id": 13, "g": "MSTE", "m": "Trigonometry and geometry", "t": "Plane areas", "u": "https://www.khanacademy.org/math", "d": "2027-01-04"}, {"id": 14, "g": "MSTE", "m": "Trigonometry and geometry", "t": "Solid volumes and surface areas", "u": "https://www.khanacademy.org/math", "d": "2027-01-04"}, {"id": 15, "g": "MSTE", "m": "Trigonometry and geometry", "t": "Coordinate geometry", "u": "https://www.khanacademy.org/math", "d": "2027-01-11"}, {"id": 16, "g": "MSTE", "m": "Trigonometry and geometry", "t": "Lines and circles", "u": "https://www.khanacademy.org/math", "d": "2027-01-11"}, {"id": 17, "g": "MSTE", "m": "Trigonometry and geometry", "t": "Conic sections", "u": "https://www.khanacademy.org/math", "d": "2027-01-11"}, {"id": 18, "g": "MSTE", "m": "Trigonometry and geometry", "t": "Spherical trigonometry", "u": "https://www.khanacademy.org/math", "d": "2027-01-11"}, {"id": 19, "g": "MSTE", "m": "Calculus", "t": "Limits and continuity", "u": "https://tutorial.math.lamar.edu/", "d": "2027-01-18"}, {"id": 20, "g": "MSTE", "m": "Calculus", "t": "Derivative rules", "u": "https://tutorial.math.lamar.edu/", "d": "2027-01-18"}, {"id": 21, "g": "MSTE", "m": "Calculus", "t": "Implicit differentiation", "u": "https://tutorial.math.lamar.edu/", "d": "2027-01-18"}, {"id": 22, "g": "MSTE", "m": "Calculus", "t": "Related rates", "u": "https://tutorial.math.lamar.edu/", "d": "2027-01-18"}, {"id": 23, "g": "MSTE", "m": "Calculus", "t": "Optimization", "u": "https://tutorial.math.lamar.edu/", "d": "2027-01-25"}, {"id": 24, "g": "MSTE", "m": "Calculus", "t": "Curve sketching", "u": "https://tutorial.math.lamar.edu/", "d": "2027-01-25"}, {"id": 25, "g": "MSTE", "m": "Calculus", "t": "Integration methods", "u": "https://tutorial.math.lamar.edu/", "d": "2027-01-25"}, {"id": 26, "g": "MSTE", "m": "Calculus", "t": "Definite integrals", "u": "https://tutorial.math.lamar.edu/", "d": "2027-01-25"}, {"id": 27, "g": "MSTE", "m": "Calculus", "t": "Areas and volumes", "u": "https://tutorial.math.lamar.edu/", "d": "2027-02-01"}, {"id": 28, "g": "MSTE", "m": "Calculus", "t": "Centroids by integration", "u": "https://tutorial.math.lamar.edu/", "d": "2027-02-01"}, {"id": 29, "g": "MSTE", "m": "Calculus", "t": "Partial derivatives", "u": "https://tutorial.math.lamar.edu/", "d": "2027-02-01"}, {"id": 30, "g": "MSTE", "m": "Differential equations and numerical methods", "t": "Separable equations", "u": "https://tutorial.math.lamar.edu/", "d": "2027-02-08"}, {"id": 31, "g": "MSTE", "m": "Differential equations and numerical methods", "t": "First-order linear equations", "u": "https://tutorial.math.lamar.edu/", "d": "2027-02-08"}, {"id": 32, "g": "MSTE", "m": "Differential equations and numerical methods", "t": "Second-order equations", "u": "https://tutorial.math.lamar.edu/", "d": "2027-02-08"}, {"id": 33, "g": "MSTE", "m": "Differential equations and numerical methods", "t": "Initial conditions", "u": "https://tutorial.math.lamar.edu/", "d": "2027-02-08"}, {"id": 34, "g": "MSTE", "m": "Differential equations and numerical methods", "t": "Bisection", "u": "https://tutorial.math.lamar.edu/", "d": "2027-02-08"}, {"id": 35, "g": "MSTE", "m": "Differential equations and numerical methods", "t": "Newton-Raphson", "u": "https://tutorial.math.lamar.edu/", "d": "2027-02-15"}, {"id": 36, "g": "MSTE", "m": "Differential equations and numerical methods", "t": "Interpolation", "u": "https://tutorial.math.lamar.edu/", "d": "2027-02-15"}, {"id": 37, "g": "MSTE", "m": "Differential equations and numerical methods", "t": "Numerical integration", "u": "https://tutorial.math.lamar.edu/", "d": "2027-02-15"}, {"id": 38, "g": "MSTE", "m": "Differential equations and numerical methods", "t": "Euler method", "u": "https://tutorial.math.lamar.edu/", "d": "2027-02-15"}, {"id": 39, "g": "MSTE", "m": "Differential equations and numerical methods", "t": "Error analysis", "u": "https://tutorial.math.lamar.edu/", "d": "2027-02-15"}, {"id": 40, "g": "MSTE", "m": "Data analysis and economy", "t": "Descriptive statistics", "u": "https://www.khanacademy.org/math/statistics-probability", "d": "2027-02-15"}, {"id": 41, "g": "MSTE", "m": "Data analysis and economy", "t": "Probability rules", "u": "https://www.khanacademy.org/math/statistics-probability", "d": "2027-02-15"}, {"id": 42, "g": "MSTE", "m": "Data analysis and economy", "t": "Permutations and combinations", "u": "https://www.khanacademy.org/math/statistics-probability", "d": "2027-02-15"}, {"id": 43, "g": "MSTE", "m": "Data analysis and economy", "t": "Binomial and normal distributions", "u": "https://www.khanacademy.org/math/statistics-probability", "d": "2027-02-15"}, {"id": 44, "g": "MSTE", "m": "Data analysis and economy", "t": "Sampling and confidence intervals", "u": "https://www.khanacademy.org/math/statistics-probability", "d": "2027-02-15"}, {"id": 45, "g": "MSTE", "m": "Data analysis and economy", "t": "Regression and correlation", "u": "https://www.khanacademy.org/math/statistics-probability", "d": "2027-02-15"}, {"id": 46, "g": "MSTE", "m": "Data analysis and economy", "t": "Simple and compound interest", "u": "https://www.khanacademy.org/math/statistics-probability", "d": "2027-02-15"}, {"id": 47, "g": "MSTE", "m": "Data analysis and economy", "t": "Annuities", "u": "https://www.khanacademy.org/math/statistics-probability", "d": "2027-02-22"}, {"id": 48, "g": "MSTE", "m": "Data analysis and economy", "t": "Present and future worth", "u": "https://www.khanacademy.org/math/statistics-probability", "d": "2027-02-22"}, {"id": 49, "g": "MSTE", "m": "Data analysis and economy", "t": "Annual worth", "u": "https://www.khanacademy.org/math/statistics-probability", "d": "2027-02-22"}, {"id": 50, "g": "MSTE", "m": "Data analysis and economy", "t": "Rate of return", "u": "https://www.khanacademy.org/math/statistics-probability", "d": "2027-02-22"}, {"id": 51, "g": "MSTE", "m": "Data analysis and economy", "t": "Benefit-cost ratio", "u": "https://www.khanacademy.org/math/statistics-probability", "d": "2027-02-22"}, {"id": 52, "g": "MSTE", "m": "Data analysis and economy", "t": "Depreciation", "u": "https://www.khanacademy.org/math/statistics-probability", "d": "2027-02-22"}, {"id": 53, "g": "MSTE", "m": "Data analysis and economy", "t": "Break-even analysis", "u": "https://www.khanacademy.org/math/statistics-probability", "d": "2027-02-22"}, {"id": 54, "g": "PSAD", "m": "Statics and physics", "t": "Vectors and components", "u": "https://engineeringstatics.org/", "d": "2027-03-01"}, {"id": 55, "g": "PSAD", "m": "Statics and physics", "t": "Free body diagrams", "u": "https://engineeringstatics.org/", "d": "2027-03-01"}, {"id": 56, "g": "PSAD", "m": "Statics and physics", "t": "Moments and couples", "u": "https://engineeringstatics.org/", "d": "2027-03-01"}, {"id": 57, "g": "PSAD", "m": "Statics and physics", "t": "Equilibrium", "u": "https://engineeringstatics.org/", "d": "2027-03-01"}, {"id": 58, "g": "PSAD", "m": "Statics and physics", "t": "Support reactions", "u": "https://engineeringstatics.org/", "d": "2027-03-08"}, {"id": 59, "g": "PSAD", "m": "Statics and physics", "t": "Distributed loads", "u": "https://engineeringstatics.org/", "d": "2027-03-08"}, {"id": 60, "g": "PSAD", "m": "Statics and physics", "t": "Friction", "u": "https://engineeringstatics.org/", "d": "2027-03-08"}, {"id": 61, "g": "PSAD", "m": "Statics and physics", "t": "Centroids", "u": "https://engineeringstatics.org/", "d": "2027-03-08"}, {"id": 62, "g": "PSAD", "m": "Statics and physics", "t": "Area moments of inertia", "u": "https://engineeringstatics.org/", "d": "2027-03-15"}, {"id": 63, "g": "PSAD", "m": "Statics and physics", "t": "Trusses by joints and sections", "u": "https://engineeringstatics.org/", "d": "2027-03-15"}, {"id": 64, "g": "PSAD", "m": "Statics and physics", "t": "Frames and machines", "u": "https://engineeringstatics.org/", "d": "2027-03-15"}, {"id": 65, "g": "PSAD", "m": "Dynamics", "t": "Rectilinear motion", "u": "https://openstax.org/subjects/science", "d": "2027-03-22"}, {"id": 66, "g": "PSAD", "m": "Dynamics", "t": "Projectile motion", "u": "https://openstax.org/subjects/science", "d": "2027-03-22"}, {"id": 67, "g": "PSAD", "m": "Dynamics", "t": "Curvilinear motion", "u": "https://openstax.org/subjects/science", "d": "2027-03-22"}, {"id": 68, "g": "PSAD", "m": "Dynamics", "t": "Newton laws", "u": "https://openstax.org/subjects/science", "d": "2027-03-22"}, {"id": 69, "g": "PSAD", "m": "Dynamics", "t": "Work and energy", "u": "https://openstax.org/subjects/science", "d": "2027-03-22"}, {"id": 70, "g": "PSAD", "m": "Dynamics", "t": "Impulse and momentum", "u": "https://openstax.org/subjects/science", "d": "2027-03-29"}, {"id": 71, "g": "PSAD", "m": "Dynamics", "t": "Rotation", "u": "https://openstax.org/subjects/science", "d": "2027-03-29"}, {"id": 72, "g": "PSAD", "m": "Dynamics", "t": "Rigid body kinetics", "u": "https://openstax.org/subjects/science", "d": "2027-03-29"}, {"id": 73, "g": "PSAD", "m": "Dynamics", "t": "Basic vibrations", "u": "https://openstax.org/subjects/science", "d": "2027-03-29"}, {"id": 74, "g": "PSAD", "m": "Strength of materials", "t": "Axial stress and strain", "u": "https://www.mechref.org/", "d": "2027-04-05"}, {"id": 75, "g": "PSAD", "m": "Strength of materials", "t": "Elastic constants", "u": "https://www.mechref.org/", "d": "2027-04-05"}, {"id": 76, "g": "PSAD", "m": "Strength of materials", "t": "Axial deformation", "u": "https://www.mechref.org/", "d": "2027-04-05"}, {"id": 77, "g": "PSAD", "m": "Strength of materials", "t": "Thermal stress", "u": "https://www.mechref.org/", "d": "2027-04-05"}, {"id": 78, "g": "PSAD", "m": "Strength of materials", "t": "Composite bars", "u": "https://www.mechref.org/", "d": "2027-04-05"}, {"id": 79, "g": "PSAD", "m": "Strength of materials", "t": "Torsion", "u": "https://www.mechref.org/", "d": "2027-04-12"}, {"id": 80, "g": "PSAD", "m": "Strength of materials", "t": "Shear and moment diagrams", "u": "https://www.mechref.org/", "d": "2027-04-12"}, {"id": 81, "g": "PSAD", "m": "Strength of materials", "t": "Flexural stress", "u": "https://www.mechref.org/", "d": "2027-04-12"}, {"id": 82, "g": "PSAD", "m": "Strength of materials", "t": "Transverse shear", "u": "https://www.mechref.org/", "d": "2027-04-12"}, {"id": 83, "g": "PSAD", "m": "Strength of materials", "t": "Combined stress", "u": "https://www.mechref.org/", "d": "2027-04-12"}, {"id": 84, "g": "PSAD", "m": "Strength of materials", "t": "Stress transformation and Mohr circle", "u": "https://www.mechref.org/", "d": "2027-04-19"}, {"id": 85, "g": "PSAD", "m": "Strength of materials", "t": "Pressure vessels", "u": "https://www.mechref.org/", "d": "2027-04-19"}, {"id": 86, "g": "PSAD", "m": "Strength of materials", "t": "Beam deflection", "u": "https://www.mechref.org/", "d": "2027-04-19"}, {"id": 87, "g": "PSAD", "m": "Strength of materials", "t": "Euler buckling", "u": "https://www.mechref.org/", "d": "2027-04-19"}, {"id": 88, "g": "PSAD", "m": "Structural analysis", "t": "Determinacy and stability", "u": "https://learnaboutstructures.com/", "d": "2027-04-19"}, {"id": 89, "g": "PSAD", "m": "Structural analysis", "t": "Determinate beams", "u": "https://learnaboutstructures.com/", "d": "2027-04-19"}, {"id": 90, "g": "PSAD", "m": "Structural analysis", "t": "Truss displacement", "u": "https://learnaboutstructures.com/", "d": "2027-04-19"}, {"id": 91, "g": "PSAD", "m": "Structural analysis", "t": "Influence lines", "u": "https://learnaboutstructures.com/", "d": "2027-04-19"}, {"id": 92, "g": "PSAD", "m": "Structural analysis", "t": "Moving loads", "u": "https://learnaboutstructures.com/", "d": "2027-04-19"}, {"id": 93, "g": "PSAD", "m": "Structural analysis", "t": "Virtual work", "u": "https://learnaboutstructures.com/", "d": "2027-04-26"}, {"id": 94, "g": "PSAD", "m": "Structural analysis", "t": "Unit load method", "u": "https://learnaboutstructures.com/", "d": "2027-04-26"}, {"id": 95, "g": "PSAD", "m": "Structural analysis", "t": "Moment area", "u": "https://learnaboutstructures.com/", "d": "2027-04-26"}, {"id": 96, "g": "PSAD", "m": "Structural analysis", "t": "Conjugate beam", "u": "https://learnaboutstructures.com/", "d": "2027-04-26"}, {"id": 97, "g": "PSAD", "m": "Structural analysis", "t": "Force method", "u": "https://learnaboutstructures.com/", "d": "2027-04-26"}, {"id": 98, "g": "PSAD", "m": "Structural analysis", "t": "Slope deflection", "u": "https://learnaboutstructures.com/", "d": "2027-05-03"}, {"id": 99, "g": "PSAD", "m": "Structural analysis", "t": "Moment distribution", "u": "https://learnaboutstructures.com/", "d": "2027-05-03"}, {"id": 100, "g": "PSAD", "m": "Structural analysis", "t": "Stiffness method", "u": "https://learnaboutstructures.com/", "d": "2027-05-03"}, {"id": 101, "g": "PSAD", "m": "Structural analysis", "t": "Arches and cables", "u": "https://learnaboutstructures.com/", "d": "2027-05-03"}, {"id": 102, "g": "HGE", "m": "Fluid properties and hydrostatics", "t": "Density and specific gravity", "u": "https://www.youtube.com/results?search_query=NPTEL+fluid+mechanics", "d": "2027-05-10"}, {"id": 103, "g": "HGE", "m": "Fluid properties and hydrostatics", "t": "Viscosity", "u": "https://www.youtube.com/results?search_query=NPTEL+fluid+mechanics", "d": "2027-05-10"}, {"id": 104, "g": "HGE", "m": "Fluid properties and hydrostatics", "t": "Surface tension and capillarity", "u": "https://www.youtube.com/results?search_query=NPTEL+fluid+mechanics", "d": "2027-05-10"}, {"id": 105, "g": "HGE", "m": "Fluid properties and hydrostatics", "t": "Pressure and manometers", "u": "https://www.youtube.com/results?search_query=NPTEL+fluid+mechanics", "d": "2027-05-10"}, {"id": 106, "g": "HGE", "m": "Fluid properties and hydrostatics", "t": "Forces on plane surfaces", "u": "https://www.youtube.com/results?search_query=NPTEL+fluid+mechanics", "d": "2027-05-10"}, {"id": 107, "g": "HGE", "m": "Fluid properties and hydrostatics", "t": "Forces on curved surfaces", "u": "https://www.youtube.com/results?search_query=NPTEL+fluid+mechanics", "d": "2027-05-17"}, {"id": 108, "g": "HGE", "m": "Fluid properties and hydrostatics", "t": "Buoyancy", "u": "https://www.youtube.com/results?search_query=NPTEL+fluid+mechanics", "d": "2027-05-17"}, {"id": 109, "g": "HGE", "m": "Fluid properties and hydrostatics", "t": "Floating stability", "u": "https://www.youtube.com/results?search_query=NPTEL+fluid+mechanics", "d": "2027-05-17"}, {"id": 110, "g": "HGE", "m": "Fluid properties and hydrostatics", "t": "Accelerating containers", "u": "https://www.youtube.com/results?search_query=NPTEL+fluid+mechanics", "d": "2027-05-17"}, {"id": 111, "g": "HGE", "m": "Fluid properties and hydrostatics", "t": "Rotating liquids", "u": "https://www.youtube.com/results?search_query=NPTEL+fluid+mechanics", "d": "2027-05-17"}, {"id": 112, "g": "HGE", "m": "Fluid flow and water resources", "t": "Continuity", "u": "https://www.youtube.com/results?search_query=NPTEL+hydraulics+open+channel+flow", "d": "2027-05-24"}, {"id": 113, "g": "HGE", "m": "Fluid flow and water resources", "t": "Bernoulli equation", "u": "https://www.youtube.com/results?search_query=NPTEL+hydraulics+open+channel+flow", "d": "2027-05-24"}, {"id": 114, "g": "HGE", "m": "Fluid flow and water resources", "t": "Momentum equation", "u": "https://www.youtube.com/results?search_query=NPTEL+hydraulics+open+channel+flow", "d": "2027-05-24"}, {"id": 115, "g": "HGE", "m": "Fluid flow and water resources", "t": "Flow meters", "u": "https://www.youtube.com/results?search_query=NPTEL+hydraulics+open+channel+flow", "d": "2027-05-24"}, {"id": 116, "g": "HGE", "m": "Fluid flow and water resources", "t": "Reynolds number", "u": "https://www.youtube.com/results?search_query=NPTEL+hydraulics+open+channel+flow", "d": "2027-05-24"}, {"id": 117, "g": "HGE", "m": "Fluid flow and water resources", "t": "Darcy-Weisbach", "u": "https://www.youtube.com/results?search_query=NPTEL+hydraulics+open+channel+flow", "d": "2027-05-24"}, {"id": 118, "g": "HGE", "m": "Fluid flow and water resources", "t": "Minor losses", "u": "https://www.youtube.com/results?search_query=NPTEL+hydraulics+open+channel+flow", "d": "2027-05-31"}, {"id": 119, "g": "HGE", "m": "Fluid flow and water resources", "t": "Pipes in series and parallel", "u": "https://www.youtube.com/results?search_query=NPTEL+hydraulics+open+channel+flow", "d": "2027-05-31"}, {"id": 120, "g": "HGE", "m": "Fluid flow and water resources", "t": "Pipe networks", "u": "https://www.youtube.com/results?search_query=NPTEL+hydraulics+open+channel+flow", "d": "2027-05-31"}, {"id": 121, "g": "HGE", "m": "Fluid flow and water resources", "t": "Pumps and power", "u": "https://www.youtube.com/results?search_query=NPTEL+hydraulics+open+channel+flow", "d": "2027-05-31"}, {"id": 122, "g": "HGE", "m": "Fluid flow and water resources", "t": "Open channel geometry", "u": "https://www.youtube.com/results?search_query=NPTEL+hydraulics+open+channel+flow", "d": "2027-05-31"}, {"id": 123, "g": "HGE", "m": "Fluid flow and water resources", "t": "Manning equation", "u": "https://www.youtube.com/results?search_query=NPTEL+hydraulics+open+channel+flow", "d": "2027-05-31"}, {"id": 124, "g": "HGE", "m": "Fluid flow and water resources", "t": "Specific energy and critical depth", "u": "https://www.youtube.com/results?search_query=NPTEL+hydraulics+open+channel+flow", "d": "2027-06-07"}, {"id": 125, "g": "HGE", "m": "Fluid flow and water resources", "t": "Hydraulic jump", "u": "https://www.youtube.com/results?search_query=NPTEL+hydraulics+open+channel+flow", "d": "2027-06-07"}, {"id": 126, "g": "HGE", "m": "Fluid flow and water resources", "t": "Gradually varied flow", "u": "https://www.youtube.com/results?search_query=NPTEL+hydraulics+open+channel+flow", "d": "2027-06-07"}, {"id": 127, "g": "HGE", "m": "Fluid flow and water resources", "t": "Rainfall and runoff", "u": "https://www.youtube.com/results?search_query=NPTEL+hydraulics+open+channel+flow", "d": "2027-06-07"}, {"id": 128, "g": "HGE", "m": "Fluid flow and water resources", "t": "Rational method", "u": "https://www.youtube.com/results?search_query=NPTEL+hydraulics+open+channel+flow", "d": "2027-06-07"}, {"id": 129, "g": "HGE", "m": "Fluid flow and water resources", "t": "Water supply and drainage", "u": "https://www.youtube.com/results?search_query=NPTEL+hydraulics+open+channel+flow", "d": "2027-06-07"}, {"id": 130, "g": "HGE", "m": "Soil properties and seepage", "t": "Three phase relationships", "u": "https://www.youtube.com/results?search_query=NPTEL+soil+mechanics", "d": "2027-06-14"}, {"id": 131, "g": "HGE", "m": "Soil properties and seepage", "t": "Water content and void ratio", "u": "https://www.youtube.com/results?search_query=NPTEL+soil+mechanics", "d": "2027-06-14"}, {"id": 132, "g": "HGE", "m": "Soil properties and seepage", "t": "Unit weights", "u": "https://www.youtube.com/results?search_query=NPTEL+soil+mechanics", "d": "2027-06-14"}, {"id": 133, "g": "HGE", "m": "Soil properties and seepage", "t": "Grain size distribution", "u": "https://www.youtube.com/results?search_query=NPTEL+soil+mechanics", "d": "2027-06-14"}, {"id": 134, "g": "HGE", "m": "Soil properties and seepage", "t": "Atterberg limits", "u": "https://www.youtube.com/results?search_query=NPTEL+soil+mechanics", "d": "2027-06-14"}, {"id": 135, "g": "HGE", "m": "Soil properties and seepage", "t": "USCS and AASHTO classification", "u": "https://www.youtube.com/results?search_query=NPTEL+soil+mechanics", "d": "2027-06-21"}, {"id": 136, "g": "HGE", "m": "Soil properties and seepage", "t": "Compaction curves", "u": "https://www.youtube.com/results?search_query=NPTEL+soil+mechanics", "d": "2027-06-21"}, {"id": 137, "g": "HGE", "m": "Soil properties and seepage", "t": "Darcy law", "u": "https://www.youtube.com/results?search_query=NPTEL+soil+mechanics", "d": "2027-06-21"}, {"id": 138, "g": "HGE", "m": "Soil properties and seepage", "t": "Permeability tests", "u": "https://www.youtube.com/results?search_query=NPTEL+soil+mechanics", "d": "2027-06-21"}, {"id": 139, "g": "HGE", "m": "Soil properties and seepage", "t": "Flow nets", "u": "https://www.youtube.com/results?search_query=NPTEL+soil+mechanics", "d": "2027-06-21"}, {"id": 140, "g": "HGE", "m": "Soil properties and seepage", "t": "Seepage pressure and piping", "u": "https://www.youtube.com/results?search_query=NPTEL+soil+mechanics", "d": "2027-06-21"}, {"id": 141, "g": "HGE", "m": "Soil properties and seepage", "t": "Effective stress", "u": "https://www.youtube.com/results?search_query=NPTEL+soil+mechanics", "d": "2027-06-21"}, {"id": 142, "g": "HGE", "m": "Soil properties and seepage", "t": "Capillary effects", "u": "https://www.youtube.com/results?search_query=NPTEL+soil+mechanics", "d": "2027-06-21"}, {"id": 143, "g": "HGE", "m": "Soil properties and seepage", "t": "Stress distribution", "u": "https://www.youtube.com/results?search_query=NPTEL+soil+mechanics", "d": "2027-06-21"}, {"id": 144, "g": "HGE", "m": "Soil strength and foundations", "t": "Direct shear", "u": "https://www.youtube.com/results?search_query=NPTEL+geotechnical+engineering", "d": "2027-06-28"}, {"id": 145, "g": "HGE", "m": "Soil strength and foundations", "t": "Triaxial tests", "u": "https://www.youtube.com/results?search_query=NPTEL+geotechnical+engineering", "d": "2027-06-28"}, {"id": 146, "g": "HGE", "m": "Soil strength and foundations", "t": "Unconfined compression", "u": "https://www.youtube.com/results?search_query=NPTEL+geotechnical+engineering", "d": "2027-06-28"}, {"id": 147, "g": "HGE", "m": "Soil strength and foundations", "t": "Mohr-Coulomb", "u": "https://www.youtube.com/results?search_query=NPTEL+geotechnical+engineering", "d": "2027-06-28"}, {"id": 148, "g": "HGE", "m": "Soil strength and foundations", "t": "Consolidation parameters", "u": "https://www.youtube.com/results?search_query=NPTEL+geotechnical+engineering", "d": "2027-06-28"}, {"id": 149, "g": "HGE", "m": "Soil strength and foundations", "t": "Settlement magnitude", "u": "https://www.youtube.com/results?search_query=NPTEL+geotechnical+engineering", "d": "2027-07-05"}, {"id": 150, "g": "HGE", "m": "Soil strength and foundations", "t": "Time rate of settlement", "u": "https://www.youtube.com/results?search_query=NPTEL+geotechnical+engineering", "d": "2027-07-05"}, {"id": 151, "g": "HGE", "m": "Soil strength and foundations", "t": "Rankine earth pressure", "u": "https://www.youtube.com/results?search_query=NPTEL+geotechnical+engineering", "d": "2027-07-05"}, {"id": 152, "g": "HGE", "m": "Soil strength and foundations", "t": "Coulomb earth pressure", "u": "https://www.youtube.com/results?search_query=NPTEL+geotechnical+engineering", "d": "2027-07-05"}, {"id": 153, "g": "HGE", "m": "Soil strength and foundations", "t": "Retaining wall stability", "u": "https://www.youtube.com/results?search_query=NPTEL+geotechnical+engineering", "d": "2027-07-05"}, {"id": 154, "g": "HGE", "m": "Soil strength and foundations", "t": "Bearing capacity", "u": "https://www.youtube.com/results?search_query=NPTEL+geotechnical+engineering", "d": "2027-07-12"}, {"id": 155, "g": "HGE", "m": "Soil strength and foundations", "t": "Shallow foundations", "u": "https://www.youtube.com/results?search_query=NPTEL+geotechnical+engineering", "d": "2027-07-12"}, {"id": 156, "g": "HGE", "m": "Soil strength and foundations", "t": "Pile capacity basics", "u": "https://www.youtube.com/results?search_query=NPTEL+geotechnical+engineering", "d": "2027-07-12"}, {"id": 157, "g": "HGE", "m": "Soil strength and foundations", "t": "Slope stability", "u": "https://www.youtube.com/results?search_query=NPTEL+geotechnical+engineering", "d": "2027-07-12"}, {"id": 158, "g": "PSAD", "m": "Reinforced concrete", "t": "Load combinations and strength factors", "u": "https://www.youtube.com/results?search_query=reinforced+concrete+design+NSCP+Philippines", "d": "2027-07-19"}, {"id": 159, "g": "PSAD", "m": "Reinforced concrete", "t": "Material properties", "u": "https://www.youtube.com/results?search_query=reinforced+concrete+design+NSCP+Philippines", "d": "2027-07-19"}, {"id": 160, "g": "PSAD", "m": "Reinforced concrete", "t": "Rectangular singly reinforced beams", "u": "https://www.youtube.com/results?search_query=reinforced+concrete+design+NSCP+Philippines", "d": "2027-07-19"}, {"id": 161, "g": "PSAD", "m": "Reinforced concrete", "t": "Doubly reinforced beams", "u": "https://www.youtube.com/results?search_query=reinforced+concrete+design+NSCP+Philippines", "d": "2027-07-19"}, {"id": 162, "g": "PSAD", "m": "Reinforced concrete", "t": "T beams", "u": "https://www.youtube.com/results?search_query=reinforced+concrete+design+NSCP+Philippines", "d": "2027-07-19"}, {"id": 163, "g": "PSAD", "m": "Reinforced concrete", "t": "Minimum and maximum reinforcement", "u": "https://www.youtube.com/results?search_query=reinforced+concrete+design+NSCP+Philippines", "d": "2027-07-19"}, {"id": 164, "g": "PSAD", "m": "Reinforced concrete", "t": "Shear and stirrups", "u": "https://www.youtube.com/results?search_query=reinforced+concrete+design+NSCP+Philippines", "d": "2027-07-26"}, {"id": 165, "g": "PSAD", "m": "Reinforced concrete", "t": "Development length and splices", "u": "https://www.youtube.com/results?search_query=reinforced+concrete+design+NSCP+Philippines", "d": "2027-07-26"}, {"id": 166, "g": "PSAD", "m": "Reinforced concrete", "t": "Serviceability", "u": "https://www.youtube.com/results?search_query=reinforced+concrete+design+NSCP+Philippines", "d": "2027-07-26"}, {"id": 167, "g": "PSAD", "m": "Reinforced concrete", "t": "One way slabs", "u": "https://www.youtube.com/results?search_query=reinforced+concrete+design+NSCP+Philippines", "d": "2027-07-26"}, {"id": 168, "g": "PSAD", "m": "Reinforced concrete", "t": "Two way slab basics", "u": "https://www.youtube.com/results?search_query=reinforced+concrete+design+NSCP+Philippines", "d": "2027-07-26"}, {"id": 169, "g": "PSAD", "m": "Reinforced concrete", "t": "Short columns", "u": "https://www.youtube.com/results?search_query=reinforced+concrete+design+NSCP+Philippines", "d": "2027-07-26"}, {"id": 170, "g": "PSAD", "m": "Reinforced concrete", "t": "Column interaction diagrams", "u": "https://www.youtube.com/results?search_query=reinforced+concrete+design+NSCP+Philippines", "d": "2027-08-02"}, {"id": 171, "g": "PSAD", "m": "Reinforced concrete", "t": "Slender columns", "u": "https://www.youtube.com/results?search_query=reinforced+concrete+design+NSCP+Philippines", "d": "2027-08-02"}, {"id": 172, "g": "PSAD", "m": "Reinforced concrete", "t": "Isolated footings", "u": "https://www.youtube.com/results?search_query=reinforced+concrete+design+NSCP+Philippines", "d": "2027-08-02"}, {"id": 173, "g": "PSAD", "m": "Reinforced concrete", "t": "Combined footings", "u": "https://www.youtube.com/results?search_query=reinforced+concrete+design+NSCP+Philippines", "d": "2027-08-02"}, {"id": 174, "g": "PSAD", "m": "Reinforced concrete", "t": "Punching shear", "u": "https://www.youtube.com/results?search_query=reinforced+concrete+design+NSCP+Philippines", "d": "2027-08-02"}, {"id": 175, "g": "PSAD", "m": "Steel timber and prestressed concrete", "t": "Steel tension members", "u": "https://www.youtube.com/results?search_query=steel+design+NSCP+Philippines", "d": "2027-08-09"}, {"id": 176, "g": "PSAD", "m": "Steel timber and prestressed concrete", "t": "Net area and block shear", "u": "https://www.youtube.com/results?search_query=steel+design+NSCP+Philippines", "d": "2027-08-09"}, {"id": 177, "g": "PSAD", "m": "Steel timber and prestressed concrete", "t": "Compression members", "u": "https://www.youtube.com/results?search_query=steel+design+NSCP+Philippines", "d": "2027-08-09"}, {"id": 178, "g": "PSAD", "m": "Steel timber and prestressed concrete", "t": "Local buckling", "u": "https://www.youtube.com/results?search_query=steel+design+NSCP+Philippines", "d": "2027-08-09"}, {"id": 179, "g": "PSAD", "m": "Steel timber and prestressed concrete", "t": "Flexural members", "u": "https://www.youtube.com/results?search_query=steel+design+NSCP+Philippines", "d": "2027-08-09"}, {"id": 180, "g": "PSAD", "m": "Steel timber and prestressed concrete", "t": "Lateral torsional buckling", "u": "https://www.youtube.com/results?search_query=steel+design+NSCP+Philippines", "d": "2027-08-09"}, {"id": 181, "g": "PSAD", "m": "Steel timber and prestressed concrete", "t": "Shear strength", "u": "https://www.youtube.com/results?search_query=steel+design+NSCP+Philippines", "d": "2027-08-16"}, {"id": 182, "g": "PSAD", "m": "Steel timber and prestressed concrete", "t": "Beam columns", "u": "https://www.youtube.com/results?search_query=steel+design+NSCP+Philippines", "d": "2027-08-16"}, {"id": 183, "g": "PSAD", "m": "Steel timber and prestressed concrete", "t": "Bolted connections", "u": "https://www.youtube.com/results?search_query=steel+design+NSCP+Philippines", "d": "2027-08-16"}, {"id": 184, "g": "PSAD", "m": "Steel timber and prestressed concrete", "t": "Welded connections", "u": "https://www.youtube.com/results?search_query=steel+design+NSCP+Philippines", "d": "2027-08-16"}, {"id": 185, "g": "PSAD", "m": "Steel timber and prestressed concrete", "t": "Timber stresses and adjustments", "u": "https://www.youtube.com/results?search_query=steel+design+NSCP+Philippines", "d": "2027-08-16"}, {"id": 186, "g": "PSAD", "m": "Steel timber and prestressed concrete", "t": "Prestress concepts", "u": "https://www.youtube.com/results?search_query=steel+design+NSCP+Philippines", "d": "2027-08-23"}, {"id": 187, "g": "PSAD", "m": "Steel timber and prestressed concrete", "t": "Transfer and service stresses", "u": "https://www.youtube.com/results?search_query=steel+design+NSCP+Philippines", "d": "2027-08-23"}, {"id": 188, "g": "PSAD", "m": "Steel timber and prestressed concrete", "t": "Prestress losses", "u": "https://www.youtube.com/results?search_query=steel+design+NSCP+Philippines", "d": "2027-08-23"}, {"id": 189, "g": "PSAD", "m": "Steel timber and prestressed concrete", "t": "Prestressed flexural strength", "u": "https://www.youtube.com/results?search_query=steel+design+NSCP+Philippines", "d": "2027-08-23"}, {"id": 190, "g": "PSAD", "m": "Steel timber and prestressed concrete", "t": "Structural load paths and code checks", "u": "https://www.youtube.com/results?search_query=steel+design+NSCP+Philippines", "d": "2027-08-23"}, {"id": 191, "g": "MSTE", "m": "Surveying", "t": "Distance measurement and corrections", "u": "https://www.youtube.com/results?search_query=NPTEL+surveying", "d": "2027-08-23"}, {"id": 192, "g": "MSTE", "m": "Surveying", "t": "Bearings and azimuths", "u": "https://www.youtube.com/results?search_query=NPTEL+surveying", "d": "2027-08-23"}, {"id": 193, "g": "MSTE", "m": "Surveying", "t": "Differential leveling", "u": "https://www.youtube.com/results?search_query=NPTEL+surveying", "d": "2027-08-23"}, {"id": 194, "g": "MSTE", "m": "Surveying", "t": "Profile leveling", "u": "https://www.youtube.com/results?search_query=NPTEL+surveying", "d": "2027-08-23"}, {"id": 195, "g": "MSTE", "m": "Surveying", "t": "Trigonometric leveling", "u": "https://www.youtube.com/results?search_query=NPTEL+surveying", "d": "2027-08-23"}, {"id": 196, "g": "MSTE", "m": "Surveying", "t": "Traverse latitude and departure", "u": "https://www.youtube.com/results?search_query=NPTEL+surveying", "d": "2027-08-23"}, {"id": 197, "g": "MSTE", "m": "Surveying", "t": "Traverse adjustment", "u": "https://www.youtube.com/results?search_query=NPTEL+surveying", "d": "2027-08-30"}, {"id": 198, "g": "MSTE", "m": "Surveying", "t": "Coordinate area", "u": "https://www.youtube.com/results?search_query=NPTEL+surveying", "d": "2027-08-30"}, {"id": 199, "g": "MSTE", "m": "Surveying", "t": "Stadia and tacheometry", "u": "https://www.youtube.com/results?search_query=NPTEL+surveying", "d": "2027-08-30"}, {"id": 200, "g": "MSTE", "m": "Surveying", "t": "Contours", "u": "https://www.youtube.com/results?search_query=NPTEL+surveying", "d": "2027-08-30"}, {"id": 201, "g": "MSTE", "m": "Surveying", "t": "Earthwork volumes", "u": "https://www.youtube.com/results?search_query=NPTEL+surveying", "d": "2027-08-30"}, {"id": 202, "g": "MSTE", "m": "Surveying", "t": "Construction layout", "u": "https://www.youtube.com/results?search_query=NPTEL+surveying", "d": "2027-08-30"}, {"id": 203, "g": "MSTE", "m": "Surveying", "t": "Total station and GNSS concepts", "u": "https://www.youtube.com/results?search_query=NPTEL+surveying", "d": "2027-09-06"}, {"id": 204, "g": "MSTE", "m": "Surveying", "t": "Horizontal simple curves", "u": "https://www.youtube.com/results?search_query=NPTEL+surveying", "d": "2027-09-06"}, {"id": 205, "g": "MSTE", "m": "Surveying", "t": "Compound and reverse curves", "u": "https://www.youtube.com/results?search_query=NPTEL+surveying", "d": "2027-09-06"}, {"id": 206, "g": "MSTE", "m": "Surveying", "t": "Spiral curves", "u": "https://www.youtube.com/results?search_query=NPTEL+surveying", "d": "2027-09-06"}, {"id": 207, "g": "MSTE", "m": "Surveying", "t": "Vertical curves", "u": "https://www.youtube.com/results?search_query=NPTEL+surveying", "d": "2027-09-06"}, {"id": 208, "g": "MSTE", "m": "Highway and transportation", "t": "Road classification", "u": "https://www.youtube.com/results?search_query=NPTEL+transportation+engineering", "d": "2027-09-13"}, {"id": 209, "g": "MSTE", "m": "Highway and transportation", "t": "Geometric design", "u": "https://www.youtube.com/results?search_query=NPTEL+transportation+engineering", "d": "2027-09-13"}, {"id": 210, "g": "MSTE", "m": "Highway and transportation", "t": "Stopping sight distance", "u": "https://www.youtube.com/results?search_query=NPTEL+transportation+engineering", "d": "2027-09-13"}, {"id": 211, "g": "MSTE", "m": "Highway and transportation", "t": "Passing sight distance", "u": "https://www.youtube.com/results?search_query=NPTEL+transportation+engineering", "d": "2027-09-13"}, {"id": 212, "g": "MSTE", "m": "Highway and transportation", "t": "Superelevation", "u": "https://www.youtube.com/results?search_query=NPTEL+transportation+engineering", "d": "2027-09-13"}, {"id": 213, "g": "MSTE", "m": "Highway and transportation", "t": "Grades and alignment", "u": "https://www.youtube.com/results?search_query=NPTEL+transportation+engineering", "d": "2027-09-20"}, {"id": 214, "g": "MSTE", "m": "Highway and transportation", "t": "Traffic speed flow density", "u": "https://www.youtube.com/results?search_query=NPTEL+transportation+engineering", "d": "2027-09-20"}, {"id": 215, "g": "MSTE", "m": "Highway and transportation", "t": "Capacity and level of service", "u": "https://www.youtube.com/results?search_query=NPTEL+transportation+engineering", "d": "2027-09-20"}, {"id": 216, "g": "MSTE", "m": "Highway and transportation", "t": "Traffic studies", "u": "https://www.youtube.com/results?search_query=NPTEL+transportation+engineering", "d": "2027-09-20"}, {"id": 217, "g": "MSTE", "m": "Highway and transportation", "t": "Signal timing", "u": "https://www.youtube.com/results?search_query=NPTEL+transportation+engineering", "d": "2027-09-20"}, {"id": 218, "g": "MSTE", "m": "Highway and transportation", "t": "Flexible pavement", "u": "https://www.youtube.com/results?search_query=NPTEL+transportation+engineering", "d": "2027-09-27"}, {"id": 219, "g": "MSTE", "m": "Highway and transportation", "t": "Rigid pavement", "u": "https://www.youtube.com/results?search_query=NPTEL+transportation+engineering", "d": "2027-09-27"}, {"id": 220, "g": "MSTE", "m": "Highway and transportation", "t": "Subgrade and CBR", "u": "https://www.youtube.com/results?search_query=NPTEL+transportation+engineering", "d": "2027-09-27"}, {"id": 221, "g": "MSTE", "m": "Highway and transportation", "t": "Highway drainage", "u": "https://www.youtube.com/results?search_query=NPTEL+transportation+engineering", "d": "2027-09-27"}, {"id": 222, "g": "MSTE", "m": "Highway and transportation", "t": "Rail and transport planning basics", "u": "https://www.youtube.com/results?search_query=NPTEL+transportation+engineering", "d": "2027-09-27"}, {"id": 223, "g": "MSTE", "m": "Construction materials and management", "t": "Cement and aggregates", "u": "https://www.youtube.com/results?search_query=NPTEL+construction+planning+management", "d": "2027-10-04"}, {"id": 224, "g": "MSTE", "m": "Construction materials and management", "t": "Concrete mix and water cement ratio", "u": "https://www.youtube.com/results?search_query=NPTEL+construction+planning+management", "d": "2027-10-04"}, {"id": 225, "g": "MSTE", "m": "Construction materials and management", "t": "Slump and compression tests", "u": "https://www.youtube.com/results?search_query=NPTEL+construction+planning+management", "d": "2027-10-04"}, {"id": 226, "g": "MSTE", "m": "Construction materials and management", "t": "Steel and timber properties", "u": "https://www.youtube.com/results?search_query=NPTEL+construction+planning+management", "d": "2027-10-04"}, {"id": 227, "g": "MSTE", "m": "Construction materials and management", "t": "Asphalt testing", "u": "https://www.youtube.com/results?search_query=NPTEL+construction+planning+management", "d": "2027-10-04"}, {"id": 228, "g": "MSTE", "m": "Construction materials and management", "t": "Earthwork quantities", "u": "https://www.youtube.com/results?search_query=NPTEL+construction+planning+management", "d": "2027-10-04"}, {"id": 229, "g": "MSTE", "m": "Construction materials and management", "t": "Concrete and formwork estimates", "u": "https://www.youtube.com/results?search_query=NPTEL+construction+planning+management", "d": "2027-10-04"}, {"id": 230, "g": "MSTE", "m": "Construction materials and management", "t": "Rebar quantity takeoff", "u": "https://www.youtube.com/results?search_query=NPTEL+construction+planning+management", "d": "2027-10-11"}, {"id": 231, "g": "MSTE", "m": "Construction materials and management", "t": "Masonry estimates", "u": "https://www.youtube.com/results?search_query=NPTEL+construction+planning+management", "d": "2027-10-11"}, {"id": 232, "g": "MSTE", "m": "Construction materials and management", "t": "Labor and equipment productivity", "u": "https://www.youtube.com/results?search_query=NPTEL+construction+planning+management", "d": "2027-10-11"}, {"id": 233, "g": "MSTE", "m": "Construction materials and management", "t": "Unit cost estimates", "u": "https://www.youtube.com/results?search_query=NPTEL+construction+planning+management", "d": "2027-10-11"}, {"id": 234, "g": "MSTE", "m": "Construction materials and management", "t": "Construction sequencing", "u": "https://www.youtube.com/results?search_query=NPTEL+construction+planning+management", "d": "2027-10-11"}, {"id": 235, "g": "MSTE", "m": "Construction materials and management", "t": "CPM forward and backward pass", "u": "https://www.youtube.com/results?search_query=NPTEL+construction+planning+management", "d": "2027-10-11"}, {"id": 236, "g": "MSTE", "m": "Construction materials and management", "t": "Float and critical path", "u": "https://www.youtube.com/results?search_query=NPTEL+construction+planning+management", "d": "2027-10-11"}, {"id": 237, "g": "MSTE", "m": "Construction materials and management", "t": "PERT", "u": "https://www.youtube.com/results?search_query=NPTEL+construction+planning+management", "d": "2027-10-18"}, {"id": 238, "g": "MSTE", "m": "Construction materials and management", "t": "Project crashing", "u": "https://www.youtube.com/results?search_query=NPTEL+construction+planning+management", "d": "2027-10-18"}, {"id": 239, "g": "MSTE", "m": "Construction materials and management", "t": "Contracts and procurement basics", "u": "https://www.youtube.com/results?search_query=NPTEL+construction+planning+management", "d": "2027-10-18"}, {"id": 240, "g": "MSTE", "m": "Construction materials and management", "t": "Quality assurance", "u": "https://www.youtube.com/results?search_query=NPTEL+construction+planning+management", "d": "2027-10-18"}, {"id": 241, "g": "MSTE", "m": "Construction materials and management", "t": "Occupational safety principles", "u": "https://www.youtube.com/results?search_query=NPTEL+construction+planning+management", "d": "2027-10-18"}, {"id": 242, "g": "MSTE", "m": "Construction materials and management", "t": "Professional ethics and RA 544", "u": "https://www.youtube.com/results?search_query=NPTEL+construction+planning+management", "d": "2027-10-18"}];
+
+    /* =====================================================================
+       2. STATE, STORAGE & THEME INITIALIZATION (100% v5.0 COMPATIBLE)
+       ===================================================================== */
+    const $ = id => document.getElementById(id);
+    const STORAGE_KEY = 'cele28';
+    const THEME_KEY = 'cele-theme';
+    const PASS_NAMES = ['Independent', 'Online', 'Cebu'];
+    const CHECKLIST_ITEMS = [
+      'Confirm GERTC or RI online schedule and recording access',
+      'Confirm June graduation and school clearance',
+      'Complete first-cycle diagnostic and preboards',
+      'Confirm Cebu class schedule and enrollment',
+      'Arrange Cebu travel and accommodation with family or trusted adult',
+      'Verify PRC eligibility, filing dates, code editions and calculator rules'
+    ];
+
+    let state = { topics: {}, logs: {}, mocks: [] };
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) state = JSON.parse(saved) || state;
+    } catch (e) {}
+
+    const defaults = {
+      center: 'GERTC or RI',
+      online: '2027-06-01',
+      cebu: '2027-10-01',
+      exam: '2028-03-01',
+      weekday: 90,
+      sunday: 120,
+      pauses: ''
+    };
+    const configKeys = Object.keys(defaults);
+
+    // Focus page subject override (null = today's scheduled subject)
+    let focusSubjectOverride = null;
+
+    function init() {
+      state.config = { ...defaults, ...state.config };
+      state.passes = state.passes || [{}, {}];
+      state.checks = state.checks || {};
+      state.topics = state.topics || {};
+      state.logs = state.logs || {};
+      state.mocks = Array.isArray(state.mocks) ? state.mocks : [];
+      for (const k of configKeys) {
+        if ($(k)) $(k).value = state.config[k];
+      }
+    }
+    init();
+
+    // Theme management
+    function applyTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      localStorage.setItem(THEME_KEY, theme);
+    }
+    function toggleTheme() {
+      const dark = document.documentElement.dataset.theme === 'dark';
+      applyTheme(dark ? 'light' : 'dark');
+    }
+    applyTheme(
+      localStorage.getItem(THEME_KEY) ||
+      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+    );
+
+    /* =====================================================================
+       3. TOAST & UNDO SYSTEM (NO alert() OR confirm())
+       ===================================================================== */
+    let toastTimer = null;
+    function showToast(message, undoFn = null) {
+      const toast = $('toast');
+      const msg = $('toastMsg');
+      const btn = $('toastAction');
+
+      msg.textContent = message;
+      if (typeof undoFn === 'function') {
+        btn.classList.remove('hidden');
+        btn.onclick = () => {
+          undoFn();
+          hideToast();
+        };
+      } else {
+        btn.classList.add('hidden');
+        btn.onclick = null;
+      }
+
+      toast.classList.remove('hidden-toast');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(hideToast, undoFn ? 5500 : 3500);
+    }
+
+    function hideToast() {
+      $('toast').classList.add('hidden-toast');
+    }
+
+    /* =====================================================================
+       4. DATE & SCHEDULER LOGIC (EXCLUDES SKIPPED TOPICS)
+       ===================================================================== */
+    function localDate(d) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function todayStr() {
+      return localDate(new Date());
+    }
+
+    function records() {
+      const passIdx = +$('pass').value;
+      return passIdx === 0 ? state.topics : state.passes[passIdx - 1];
+    }
+
+    function save() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast('Local saving unavailable. Export a JSON backup before closing.');
+      }
+      render();
+    }
+
+    function schedule() {
+      const c = state.config;
+      const i = +$('pass').value;
+      const start = ['2026-12-16', c.online, c.cebu][i];
+      const end = [c.online, c.cebu, c.exam][i];
+      const pause = new Set((c.pauses || '').split(/\s+/).filter(Boolean));
+      const r = records();
+      const map = {};
+      const summary = [];
+      const today = todayStr();
+
+      for (const g of ['MSTE', 'PSAD', 'HGE']) {
+        const days = [];
+        const allowed = { MSTE: [1, 4], PSAD: [2, 5], HGE: [3, 0] }[g];
+        for (let d = new Date(start + 'T12:00'); d < new Date(end + 'T12:00'); d.setDate(d.getDate() + 1)) {
+          const k = localDate(d);
+          if (allowed.includes(d.getDay()) && !pause.has(k)) days.push(k);
+        }
+        const future = days.filter(d => d >= today);
+        const pool = future.length ? future : days;
+        // Exclude BOTH already started/mastered AND skipped topics from remaining workload
+        const remaining = topics.filter(t => t.g === g && !r[t.id]?.level && !r[t.id]?.skipped);
+
+        remaining.forEach((t, j) => {
+          map[t.id] = pool[Math.min(pool.length - 1, Math.floor(j * pool.length / Math.max(1, remaining.length)))] || end;
+        });
+
+        const skippedCount = topics.filter(t => t.g === g && r[t.id]?.skipped).length;
+        summary.push(
+          `${g}: ${remaining.length} untouched` +
+          (skippedCount ? ` (${skippedCount} skipped)` : '') +
+          ` / ${future.length} sessions` +
+          (future.length ? ` (${(remaining.length / future.length).toFixed(1)}/session)` : '')
+        );
+      }
+
+      topics.forEach(t => {
+        if (!map[t.id]) map[t.id] = r[t.id]?.scheduled || start;
+      });
+
+      $('pace').textContent =
+        summary.join(' · ') +
+        '. Mon/Thu MSTE; Tue/Fri PSAD; Wed/Sun HGE. Sunday: first 60 min HGE, remaining time mixed assessment. Saturday: flashcards only.';
+      return map;
+    }
+
+    /* =====================================================================
+       5. TOPIC ACTIONS (SKIP, UNSKIP, MASTERY, MODULE SKIP)
+       ===================================================================== */
+    function setTopicSkipped(topicId, skipState, datesMap) {
+      const r = records();
+      const prev = r[topicId] ? { ...r[topicId] } : null;
+      const t = topics.find(x => x.id === topicId);
+
+      if (skipState) {
+        r[topicId] = { ...(r[topicId] || {}), skipped: true };
+      } else {
+        if (r[topicId]) {
+          const updated = { ...r[topicId] };
+          delete updated.skipped;
+          r[topicId] = updated;
+        }
+      }
+      save();
+
+      showToast(
+        skipState ? `Skipped "${t.t}"` : `Restored "${t.t}" to study plan`,
+        () => {
+          if (prev) r[topicId] = prev;
+          else delete r[topicId];
+          save();
+        }
+      );
+    }
+
+    function setTopicLevel(topicId, newLevel, scheduledDate, withToast = false) {
+      const r = records();
+      const prev = r[topicId] ? { ...r[topicId] } : null;
+      const t = topics.find(x => x.id === topicId);
+
+      r[topicId] = {
+        ...(r[topicId] || {}),
+        level: newLevel,
+        scheduled: scheduledDate || r[topicId]?.scheduled || todayStr()
+      };
+      // If user explicitly sets mastery on a skipped topic, unskip it
+      if (newLevel > 0 && r[topicId].skipped) {
+        delete r[topicId].skipped;
+      }
+      save();
+
+      if (withToast) {
+        const labels = ['Not started', 'Learned', 'Practiced', 'Mastered'];
+        showToast(`Marked "${t.t}" as ${labels[newLevel]}`, () => {
+          if (prev) r[topicId] = prev;
+          else delete r[topicId];
+          save();
+        });
+      }
+    }
+
+    function toggleModuleSkip(moduleName, skipAll) {
+      const r = records();
+      const modTopics = topics.filter(t => t.m === moduleName);
+      const snapshot = {};
+
+      modTopics.forEach(t => {
+        snapshot[t.id] = r[t.id] ? { ...r[t.id] } : null;
+        if (skipAll) {
+          r[t.id] = { ...(r[t.id] || {}), skipped: true };
+        } else if (r[t.id]?.skipped) {
+          const updated = { ...r[t.id] };
+          delete updated.skipped;
+          r[t.id] = updated;
+        }
+      });
+
+      save();
+
+      showToast(
+        skipAll
+          ? `Skipped module "${moduleName}" (${modTopics.length} topics)`
+          : `Restored module "${moduleName}"`,
+        () => {
+          Object.entries(snapshot).forEach(([id, prev]) => {
+            if (prev) r[id] = prev;
+            else delete r[id];
+          });
+          save();
+        }
+      );
+    }
+
+    /* =====================================================================
+       6. MULTI-PAGE ROUTER (HASH-SYNCED, DEFAULT #focus)
+       ===================================================================== */
+    const VALID_TABS = ['focus', 'roadmap', 'log', 'assess', 'settings'];
+
+    function navigateTo(tab) {
+      const active = VALID_TABS.includes(tab) ? tab : 'focus';
+      VALID_TABS.forEach(t => {
+        const view = $('view-' + t);
+        if (view) view.classList.toggle('active-view', t === active);
+      });
+      document.querySelectorAll('.nav-tab').forEach(a => {
+        a.classList.toggle('active', a.dataset.tab === active);
+      });
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function syncHash() {
+      const raw = (location.hash || '#focus').replace('#', '');
+      navigateTo(raw === 'home' ? 'focus' : raw);
+    }
+
+    window.addEventListener('hashchange', syncHash);
+
+    /* =====================================================================
+       7. RENDERING FUNCTIONS
+       ===================================================================== */
+    function el(tag, className = '', text = '') {
+      const e = document.createElement(tag);
+      if (className) e.className = className;
+      if (text) e.textContent = text;
+      return e;
+    }
+
+    function getWeeklyMinutes() {
+      const now = new Date();
+      const mon = new Date(now);
+      mon.setDate(now.getDate() - ((now.getDay() + 6) % 7));
+      const monStr = localDate(mon);
+      const today = todayStr();
+      return Object.entries(state.logs)
+        .filter(([d]) => d >= monStr && d <= today && new Date(d + 'T12:00').getDay() !== 6)
+        .reduce((acc, [, v]) => acc + (+v.mins || 0), 0);
+    }
+
+    function render() {
+      const r = records();
+      const dates = schedule();
+      const c = state.config;
+      const passName = PASS_NAMES[+$('pass').value];
+
+      $('headerPassBadge').textContent = passName + ' pass';
+      $('focusPassBadge').textContent = passName + ' pass';
+
+      renderFocus(r, dates, c);
+      renderRoadmap(r, dates);
+      renderLogAndProgress(r, c);
+      renderPreboards();
+      renderSettings(c);
+    }
+
+    /* --- PAGE 1: FOCUS (AT A GLANCE) --- */
+    function renderFocus(r, dates, c) {
+      const dow = new Date().getDay();
+      const scheduledGroup = ['HGE', 'MSTE', 'PSAD', 'HGE', 'MSTE', 'PSAD', ''][dow];
+      const isSat = dow === 6;
+      const target = dow === 0 ? +c.sunday : +c.weekday;
+      const activeGroup = focusSubjectOverride || (isSat ? 'MSTE' : scheduledGroup);
+
+      // Mission Header
+      $('focusMissionTitle').textContent = isSat
+        ? 'Saturday · Rest & Flashcards'
+        : `${scheduledGroup}${dow === 0 ? ' + Mixed Assessment' : ' · Focus Session'}`;
+      $('focusMissionSub').textContent = isSat
+        ? 'RemNote only. No focused study required today.'
+        : `${target} focused minutes · Concepts → Problems → Error log`;
+
+      // Weekly progress bar
+      const weekTarget = 5 * (+c.weekday) + (+c.sunday);
+      const weekMins = getWeeklyMinutes();
+      $('focusWeekText').textContent = `${weekMins} / ${weekTarget} min`;
+      $('focusWeekBar').max = weekTarget;
+      $('focusWeekBar').value = Math.min(weekMins, weekTarget);
+
+      // Saturday vs Study Day timer visibility
+      $('saturdayCard').classList.toggle('hidden', !isSat);
+      $('timerCard').classList.toggle('hidden', isSat);
+
+      // Quick Subject Switcher Pills
+      const pills = $('focusSubjectPills');
+      pills.replaceChildren();
+      ['MSTE', 'PSAD', 'HGE'].forEach(g => {
+        const isSelected = g === activeGroup;
+        const isToday = g === scheduledGroup;
+        const btn = el(
+          'button',
+          `px-3 py-1.5 rounded-xl text-xs font-semibold min-h-[36px] transition ${
+            isSelected ? 'bg-accent' : 'surface text-ink hover:opacity-80'
+          }`,
+          isToday ? `${g} (Today)` : g
+        );
+        btn.onclick = () => {
+          focusSubjectOverride = (g === scheduledGroup) ? null : g;
+          render();
+        };
+        pills.append(btn);
+      });
+
+      // Gather active (not skipped, not mastered) topics for activeGroup, sorted by planned date
+      const activePool = topics
+        .filter(t => t.g === activeGroup && !r[t.id]?.skipped && (r[t.id]?.level || 0) < 3)
+        .sort((a, b) => dates[a.id].localeCompare(dates[b.id]) || a.id - b.id);
+
+      const queueTopics = activePool.slice(0, 4);
+      const upNextTopics = activePool.slice(4, 7);
+
+      // Render Today's Study Queue
+      const queueEl = $('focusQueue');
+      queueEl.replaceChildren();
+
+      if (!queueTopics.length) {
+        const empty = el('div', 'surface rounded-2xl p-6 text-center md:col-span-2');
+        empty.append(
+          el('div', 'text-base font-bold', `All active ${activeGroup} topics mastered!`),
+          el('p', 'text-xs text-muted mt-1', 'Switch to another subject above or review skipped topics in the Topics tab.')
+        );
+        queueEl.append(empty);
+      } else {
+        queueTopics.forEach(t => {
+          const rec = r[t.id] || {};
+          const lvl = rec.level || 0;
+          const card = el('article', 'surface rounded-2xl p-4 flex flex-col justify-between gap-3');
+
+          // Top meta + title
+          const top = el('div');
+          const metaRow = el('div', 'flex items-center justify-between gap-2 text-[11px] font-semibold text-muted');
+          metaRow.append(
+            el('span', 'truncate', `${t.g} · ${t.m}`),
+            el('span', 'shrink-0', dates[t.id] <= todayStr() ? 'Due now' : `Plan ${dates[t.id]}`)
+          );
+          const title = el('h4', 'text-base font-bold tracking-tight mt-1 leading-snug', t.t);
+
+          // Resource links
+          const links = el('div', 'flex flex-wrap items-center gap-3 mt-2 text-xs font-semibold');
+          const resLink = el('a', 'text-accent hover:underline', 'Open resource ↗');
+          resLink.href = t.u;
+          resLink.target = '_blank';
+          resLink.rel = 'noopener';
+
+          const ytLink = el('a', 'text-muted hover:text-accent hover:underline', 'YouTube examples ↗');
+          ytLink.href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(`${t.m} ${t.t} civil engineering worked examples`);
+          ytLink.target = '_blank';
+          ytLink.rel = 'noopener';
+
+          links.append(resLink, ytLink);
+          top.append(metaRow, title, links);
+
+          // Bottom quick actions
+          const actions = el('div', 'pt-2 border-t border-line flex flex-wrap items-center justify-between gap-2');
+
+          // Quick Mastery Buttons (Learned / Practiced / Mastered)
+          const masteryGroup = el('div', 'flex items-center gap-1.5 flex-wrap');
+          [
+            { l: 1, label: 'Learned' },
+            { l: 2, label: 'Practiced' },
+            { l: 3, label: 'Mastered' }
+          ].forEach(item => {
+            const active = lvl === item.l;
+            const b = el(
+              'button',
+              `px-2.5 min-h-[38px] rounded-xl text-xs font-semibold transition ${
+                active ? 'bg-accent' : 'surface-soft text-accent hover:opacity-80'
+              }`,
+              item.label
+            );
+            b.onclick = () => setTopicLevel(t.id, active ? 0 : item.l, dates[t.id], true);
+            masteryGroup.append(b);
+          });
+
+          // Skip (Too easy) Button
+          const skipBtn = el(
+            'button',
+            'px-3 min-h-[38px] rounded-xl text-xs font-semibold surface text-muted hover:text-ink',
+            'Skip (Too easy)'
+          );
+          skipBtn.onclick = () => setTopicSkipped(t.id, true, dates);
+
+          actions.append(masteryGroup, skipBtn);
+          card.append(top, actions);
+          queueEl.append(card);
+        });
+      }
+
+      // Render Up Next Peek
+      const upNextEl = $('upNextList');
+      upNextEl.replaceChildren();
+      $('upNextSection').classList.toggle('hidden', !upNextTopics.length);
+
+      upNextTopics.forEach(t => {
+        const row = el('div', 'flex items-center justify-between gap-3 p-2.5 rounded-xl border border-line');
+        const info = el('div', 'min-w-0');
+        info.append(
+          el('div', 'text-[11px] font-semibold text-muted truncate', `${t.m} · Plan ${dates[t.id]}`),
+          el('div', 'text-sm font-semibold truncate', t.t)
+        );
+        const skipBtn = el(
+          'button',
+          'shrink-0 px-3 min-h-[38px] rounded-xl text-xs font-semibold surface-soft text-accent hover:opacity-80',
+          'Skip'
+        );
+        skipBtn.onclick = () => setTopicSkipped(t.id, true, dates);
+        row.append(info, skipBtn);
+        upNextEl.append(row);
+      });
+    }
+
+    /* --- PAGE 2: TOPICS (ROADMAP & SKIP MANAGER) --- */
+    function renderRoadmap(r, dates) {
+      const groupVal = $('group').value;
+      const filterVal = $('filter').value;
+      const searchVal = $('search').value.trim().toLowerCase();
+
+      // Calculate end-of-week cutoff for "Due through this week"
+      const endOfWeek = new Date();
+      endOfWeek.setDate(endOfWeek.getDate() + ((7 - endOfWeek.getDay()) % 7));
+      const cutoff = localDate(endOfWeek);
+
+      // Render Quick-Skip Modules Grid
+      const modGrid = $('moduleSkipGrid');
+      modGrid.replaceChildren();
+      const moduleMap = new Map();
+      topics.forEach(t => {
+        if (groupVal !== 'All' && t.g !== groupVal) return;
+        if (!moduleMap.has(t.m)) moduleMap.set(t.m, { g: t.g, total: 0, skipped: 0 });
+        const m = moduleMap.get(t.m);
+        m.total++;
+        if (r[t.id]?.skipped) m.skipped++;
+      });
+
+      moduleMap.forEach((info, modName) => {
+        const allSkipped = info.skipped === info.total;
+        const activeCount = info.total - info.skipped;
+        const box = el('div', 'surface rounded-xl p-2.5 flex items-center justify-between gap-2');
+        const left = el('div', 'min-w-0');
+        left.append(
+          el('div', 'text-xs font-bold truncate', modName),
+          el('div', 'text-[11px] text-muted', `${info.g} · ${activeCount}/${info.total} active`)
+        );
+        const btn = el(
+          'button',
+          `shrink-0 px-2.5 min-h-[36px] rounded-lg text-xs font-semibold ${
+            allSkipped ? 'bg-accent' : 'surface-soft text-accent'
+          }`,
+          allSkipped ? 'Restore' : 'Skip module'
+        );
+        btn.onclick = () => toggleModuleSkip(modName, !allSkipped);
+        box.append(left, btn);
+        modGrid.append(box);
+      });
+
+      // Render Filtered Topic Cards
+      const listEl = $('list');
+      listEl.replaceChildren();
+
+      const sorted = [...topics].sort((a, b) => dates[a.id].localeCompare(dates[b.id]) || a.id - b.id);
+      let shown = 0;
+
+      for (const t of sorted) {
+        const s = r[t.id] || {};
+        const isSkipped = !!s.skipped;
+        const lvl = s.level || 0;
+
+        if (groupVal !== 'All' && t.g !== groupVal) continue;
+        if (searchVal && !(t.t + ' ' + t.m).toLowerCase().includes(searchVal)) continue;
+
+        if (filterVal === 'active' && isSkipped) continue;
+        if (filterVal === 'now' && (isSkipped || dates[t.id] > cutoff)) continue;
+        if (filterVal === 'weak' && (isSkipped || lvl === 3)) continue;
+        if (filterVal === 'backlog' && (isSkipped || !lvl || lvl === 3)) continue;
+        if (filterVal === 'mastered' && (isSkipped || lvl !== 3)) continue;
+        if (filterVal === 'skipped' && !isSkipped) continue;
+
+        shown++;
+        const card = el('article', `surface rounded-2xl p-4 space-y-3 ${isSkipped ? 'opacity-70' : ''}`);
+
+        // Header row
+        const header = el('div', 'flex items-start justify-between gap-2');
+        const meta = el('div', 'min-w-0');
+        meta.append(
+          el('div', 'text-[11px] font-semibold text-muted', `${t.g} / ${t.m} · ${isSkipped ? 'Skipped' : 'Planned ' + dates[t.id]}`),
+          el('h3', 'text-base font-bold mt-0.5 leading-snug', t.t)
+        );
+
+        const skipToggle = el(
+          'button',
+          `shrink-0 px-3 min-h-[38px] rounded-xl text-xs font-semibold ${
+            isSkipped ? 'bg-accent' : 'surface-soft text-accent'
+          }`,
+          isSkipped ? 'Restore to plan' : 'Skip'
+        );
+        skipToggle.onclick = () => setTopicSkipped(t.id, !isSkipped, dates);
+        header.append(meta, skipToggle);
+
+        // Links
+        const links = el('div', 'flex flex-wrap gap-3 text-xs font-semibold');
+        const resLink = el('a', 'text-accent hover:underline', 'Open resource ↗');
+        resLink.href = t.u;
+        resLink.target = '_blank';
+        resLink.rel = 'noopener';
+
+        const ytLink = el('a', 'text-muted hover:text-accent hover:underline', 'Find topic-specific lesson ↗');
+        ytLink.href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(`${t.m} ${t.t} civil engineering worked examples`);
+        ytLink.target = '_blank';
+        ytLink.rel = 'noopener';
+        links.append(resLink, ytLink);
+
+        // Mastery Select
+        const sel = el('select', 'w-full rounded-xl px-3 text-sm');
+        ['Not started', 'Learned', 'Practiced independently', 'Mastered (delayed test ≥85%)'].forEach((label, idx) => {
+          const opt = el('option', '', label);
+          opt.value = idx;
+          sel.append(opt);
+        });
+        sel.value = lvl;
+        sel.onchange = () => setTopicLevel(t.id, +sel.value, dates[t.id], false);
+
+        // Notes textarea
+        const note = el('textarea', 'w-full rounded-xl p-2.5 text-sm min-h-[68px]');
+        note.placeholder = 'Errors, RemNote reference, delayed test score...';
+        note.value = s.note || '';
+        note.onchange = () => {
+          r[t.id] = { ...(r[t.id] || {}), note: note.value };
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+        };
+
+        card.append(header, links, sel, note);
+        listEl.append(card);
+      }
+
+      $('roadmapCount').textContent = `Showing ${shown} topic${shown === 1 ? '' : 's'}`;
+
+      if (!shown) {
+        const empty = el('div', 'md:col-span-2 text-center py-8 text-sm text-muted', 'No topics match the current filters.');
+        listEl.append(empty);
+      }
+    }
+
+    /* --- PAGE 3: LOG & PROGRESS --- */
+    function renderLogAndProgress(r, c) {
+      const activeTopics = topics.filter(t => !r[t.id]?.skipped);
+      const skippedTotal = topics.length - activeTopics.length;
+      const doneActive = activeTopics.filter(t => r[t.id]?.level === 3).length;
+      const pct = activeTopics.length ? Math.round((doneActive / activeTopics.length) * 100) : 100;
+
+      $('stats').textContent = `${doneActive} / ${activeTopics.length} active mastered (${pct}%) · ${skippedTotal} skipped`;
+      $('bar').max = Math.max(1, activeTopics.length);
+      $('bar').value = doneActive;
+
+      const dow = new Date().getDay();
+      $('todaySummary').textContent = dow === 6
+        ? 'Saturday: Flashcards only'
+        : `${dow === 0 ? c.sunday : c.weekday} min · ${['HGE + Mixed', 'MSTE', 'PSAD', 'HGE', 'MSTE', 'PSAD', 'Rest'][dow]}`;
+
+      // Stat Tiles
+      const weekTarget = 5 * (+c.weekday) + (+c.sunday);
+      const weekMins = getWeeklyMinutes();
+      const overview = $('overview');
+      overview.replaceChildren();
+
+      const tiles = [
+        { label: 'Focused this week', value: `${weekMins} / ${weekTarget}m`, sub: 'Excl. Saturday' },
+        { label: 'Current pass', value: PASS_NAMES[+$('pass').value], sub: 'Active cycle' },
+        ...['MSTE', 'PSAD', 'HGE'].map(g => {
+          const gAll = topics.filter(t => t.g === g);
+          const gActive = gAll.filter(t => !r[t.id]?.skipped);
+          const gDone = gActive.filter(t => r[t.id]?.level === 3).length;
+          const gSkipped = gAll.length - gActive.length;
+          return {
+            label: `${g} mastered`,
+            value: `${gDone} / ${gActive.length}`,
+            sub: `${gSkipped} skipped`
+          };
+        })
+      ];
+
+      tiles.forEach(item => {
+        const tile = el('div', 'surface rounded-xl p-3.5');
+        tile.append(
+          el('div', 'text-[11px] font-semibold text-muted', item.label),
+          el('div', 'text-lg sm:text-xl font-extrabold tracking-tight mt-0.5', item.value),
+          el('div', 'text-[11px] text-muted mt-0.5', item.sub)
+        );
+        overview.append(tile);
+      });
+
+      // Study Log History
+      const logs = Object.entries(state.logs);
+      const totalMins = logs.reduce((a, [, v]) => a + (+v.mins || 0), 0);
+      const totalSolved = logs.reduce((a, [, v]) => a + (+v.solved || 0), 0);
+      const totalCorrect = logs.reduce((a, [, v]) => a + (+v.correct || 0), 0);
+      const acc = totalSolved ? Math.round((totalCorrect / totalSolved) * 100) : 0;
+
+      $('logstats').textContent = `${logs.length} logged days · ${(totalMins / 60).toFixed(1)} hours · ${totalCorrect}/${totalSolved} problems (${acc}% accuracy)`;
+
+      const histEl = $('history');
+      histEl.replaceChildren();
+      if (!logs.length) {
+        histEl.append(el('p', 'text-xs text-muted py-2', 'No study days logged yet.'));
+      } else {
+        logs.sort().reverse().forEach(([d, v]) => {
+          const row = el('div', 'flex items-center justify-between text-sm py-2 px-3 rounded-xl border border-line');
+          row.append(
+            el('span', 'font-semibold', d),
+            el('span', 'text-muted', `${v.mins} min · ${v.correct}/${v.solved} correct`)
+          );
+          histEl.append(row);
+        });
+      }
+    }
+
+    /* --- PAGE 4: PREBOARDS --- */
+    function renderPreboards() {
+      const list = $('mocklist');
+      list.replaceChildren();
+
+      if (!state.mocks.length) {
+        list.append(el('p', 'text-xs text-muted py-2', 'No mock exams recorded yet.'));
+        return;
+      }
+
+      [...state.mocks].reverse().forEach(v => {
+        const weighted = v.p * 0.35 + v.m * 0.35 + v.h * 0.30;
+        const badgeText = weighted >= 85 ? 'Topnotcher Pace' : weighted >= 70 ? 'Passing' : 'Needs Work';
+        const badgeStyle = weighted >= 85
+          ? 'background:var(--success-bg);color:var(--success-ink)'
+          : weighted >= 70
+          ? 'background:var(--soft);color:var(--accent)'
+          : 'background:var(--danger-bg);color:var(--danger-ink)';
+
+        const row = el('div', 'surface rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2');
+        const left = el('div');
+        left.append(
+          el('div', 'text-sm font-bold', `${v.d} · ${v.cycle || 'Unspecified'} Cycle`),
+          el('div', 'text-xs text-muted mt-0.5', `PSAD ${v.p}% · MSTE ${v.m}% · HGE ${v.h}%`)
+        );
+
+        const right = el('div', 'flex items-center gap-2');
+        const score = el('span', 'text-base font-extrabold tabular-nums', `${weighted.toFixed(2)}%`);
+        const badge = el('span', 'px-2.5 py-1 rounded-full text-[11px] font-bold', badgeText);
+        badge.setAttribute('style', badgeStyle);
+        right.append(score, badge);
+
+        row.append(left, right);
+        list.append(row);
+      });
+    }
+
+    /* --- PAGE 5: SETTINGS --- */
+    function renderSettings(c) {
+      const today = todayStr();
+      $('phase').textContent = 'Current stage: ' + (
+        today < c.online ? 'Independent study' :
+        today < c.cebu ? 'Online review' :
+        today < c.exam ? 'Cebu review' :
+        'Exam / final preparation'
+      );
+
+      const checksEl = $('checks');
+      checksEl.replaceChildren();
+      CHECKLIST_ITEMS.forEach(text => {
+        const lbl = el('label', 'flex items-start gap-2.5 text-sm cursor-pointer p-2 rounded-xl hover:opacity-90');
+        const box = el('input', 'mt-0.5 w-4 h-4 min-h-0 shrink-0 accent-[#2563eb]');
+        box.type = 'checkbox';
+        box.checked = !!state.checks[text];
+        box.onchange = () => {
+          state.checks[text] = box.checked;
+          save();
+        };
+        lbl.append(box, el('span', '', text));
+        checksEl.append(lbl);
+      });
+    }
+
+    /* =====================================================================
+       8. FORM HANDLERS, BACKUP/RESTORE & STUDY TIMER
+       ===================================================================== */
+    function settings() {
+      const c = Object.fromEntries(configKeys.map(k => [k, $(k).value]));
+      if (
+        !(c.online > '2026-12-16' && c.cebu > c.online && c.exam > c.cebu) ||
+        +c.weekday < 90 || +c.sunday < 120 || +c.weekday > 240 || +c.sunday > 360
+      ) {
+        return showToast('Check chronological dates and study minute targets (90–240 weekday, 120–360 Sunday).');
+      }
+      state.config = c;
+      save();
+      showToast('Calendar settings saved & schedule updated.');
+    }
+
+    function logDay() {
+      const d = $('day').value;
+      const v = {
+        mins: +$('mins').value || 0,
+        solved: +$('solved').value || 0,
+        correct: +$('correct').value || 0
+      };
+      if (!d || Object.values(v).some(x => x < 0) || v.correct > v.solved) {
+        return showToast('Check entries: values must be ≥ 0 and correct ≤ attempted.');
+      }
+      if (new Date(d + 'T12:00').getDay() === 6 && (v.solved || v.mins || v.correct)) {
+        return showToast('Saturday is flashcards only — no focused study log.');
+      }
+      state.logs[d] = v;
+      save();
+      showToast(`Saved study log for ${d}.`);
+    }
+
+    function mock() {
+      const v = { d: $('mockdate').value, cycle: $('mockpass').value };
+      for (const k of ['p', 'm', 'h']) {
+        if ($(k).value === '' || +$(k).value < 0 || +$(k).value > 100) {
+          return showToast('Enter all three percentages (0–100).');
+        }
+        v[k] = +$(k).value;
+      }
+      state.mocks.push(v);
+      save();
+      showToast('Mock exam recorded.');
+    }
+
+    function backup() {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(state)], { type: 'application/json' }));
+      a.download = 'cele-backup.json';
+      a.click();
+      showToast('Exported cele-backup.json');
+    }
+
+    $('restore').onchange = async () => {
+      try {
+        const file = $('restore').files[0];
+        if (!file) return;
+        const v = JSON.parse(await file.text());
+        if (!v.topics || !v.logs || !Array.isArray(v.mocks)) throw new Error('Invalid format');
+        state = v;
+        init();
+        save();
+        showToast('Backup restored successfully.');
+      } catch (e) {
+        showToast('Invalid backup file.');
+      }
+    };
+
+    // Focused Study Timer
+    let elapsed = 0;
+    let started = 0;
+
+    function seconds() {
+      return elapsed + (started ? Math.floor((Date.now() - started) / 1000) : 0);
+    }
+
+    function tick() {
+      const n = seconds();
+      $('clock').textContent = [Math.floor(n / 3600), Math.floor(n / 60) % 60, n % 60]
+        .map(x => String(x).padStart(2, '0'))
+        .join(':');
+    }
+
+    function toggleTimer() {
+      if (new Date().getDay() === 6) return;
+      if (started) {
+        elapsed = seconds();
+        started = 0;
+      } else {
+        started = Date.now();
+      }
+      $('startTimer').textContent = started ? 'Pause focus' : 'Resume focus';
+      tick();
+    }
+
+    function resetTimer() {
+      elapsed = 0;
+      started = 0;
+      $('startTimer').textContent = 'Start focus';
+      tick();
+    }
+
+    function finishTimer() {
+      if (started) toggleTimer();
+      const n = Math.floor(seconds() / 60);
+      if (!n) return showToast('Complete at least one focused minute first.');
+      const today = todayStr();
+      $('day').value = today;
+      $('mins').value = (+state.logs[today]?.mins || 0) + n;
+      resetTimer();
+      location.hash = 'log';
+      showToast(`Added ${n} focused minutes to today's log form. Tap Save day to confirm.`);
+    }
+
+    setInterval(tick, 1000);
+
+    /* =====================================================================
+       9. BOOTSTRAP
+       ===================================================================== */
+    $('day').value = todayStr();
+    $('mockdate').value = todayStr();
+
+    ['group', 'filter', 'search', 'pass'].forEach(id => {
+      $(id).addEventListener('input', render);
+    });
+
+    syncHash();
+    render();
+  </script>
+</body>
+</html>
